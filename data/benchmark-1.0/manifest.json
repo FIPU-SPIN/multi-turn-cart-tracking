@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "seed": 2028,
+  "sha256": "8e79d2f29be27eadbe3439acdf08e897be19394c51fc0fe3d0764f506e7b9b7d",
+  "conversations": 7600,
+  "messages": 38800,
+  "cells": 38,
+  "writer": "a large language model, sentences written in advance",
+  "sentences": "data/sentences/test.json",
+  "sentences_sha256": "1596d9f9c936d4d55624b8c6293b47b3ab6709a17aae8f728bd9f512c7085f89",
+  "git_commit": "1473882edfdf93f43afe22b5119fb682a4b5860e",
+  "date": "2026-12-26T06:41:42+00:00"
+}

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environments, trained adapters and job logs
+envs/
+models/
+*.o[0-9]*

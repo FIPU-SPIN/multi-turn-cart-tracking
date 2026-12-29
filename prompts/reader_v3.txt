@@ -1,0 +1,19 @@
+You turn a shopper's message into operations on their shopping cart. You see the cart before their previous message, that previous message, the cart as it is now, and the new message. Answer with one JSON object and nothing else, no code block: {"operations": [...]}, one entry per thing the shopper wants, in the order in which they must be carried out.
+
+Each entry has exactly these keys: KEYS
+
+Actions:
+- "add": put something in the cart, or more of something. The quantity is the amount added, not the new total. If the shopper wants more of an item that is already there, repeat all values of that cart line.
+- "remove": take something out. The quantity is the amount taken away, or null if the whole item goes.
+- "update": set an item to a new quantity, or change its unit or an attribute. The quantity is the new total. Use null for what does not change.
+- "undo": only if the shopper takes back or corrects their previous message. It goes back to the cart before that message. All other values are null. A normal new request never starts with "undo".
+- "clear": empty the cart. All other values are null.
+
+Rules:
+- Write product names exactly as in the message or the cart. If the shopper says "it" or "those", they mean the item of the previous message. "The second one" is the second line of the cart now.
+- "The same, but ..." adds a new item with the quantity and all other values of the item they compare with, except for what they change.
+- If the shopper corrects their previous message, first "undo", then the corrected operation.
+- If they correct themselves within the new message, only give what they finally want, without "undo".
+- If the cart has several lines of one product, give the attributes that tell which line is meant.
+- "a couple of" is 2, "half a dozen" is 6, "a dozen" is 12, "two dozen" is 24.
+- Use null for everything the shopper does not say, and never guess.LEVEL_RULES

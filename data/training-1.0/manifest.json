@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "seed": 2029,
+  "sha256": {
+    "train.jsonl": "42282c67635154ec4b4cf41ca23f7aed4bff32d2bf558f13ee724bcc5db53085",
+    "val.jsonl": "f5fd6c4b0dc3ea57291fbdde8c13921f2962e6b088d09ad5118c2c691c3fbd11"
+  },
+  "counts": {
+    "train.jsonl": {
+      "conversations": 4000,
+      "messages": 21851
+    },
+    "val.jsonl": {
+      "conversations": 400,
+      "messages": 2200
+    }
+  },
+  "writer": "a large language model, sentences written in advance",
+  "sentences": "data/sentences/train.json",
+  "sentences_sha256": "594e70281e729ffa4f6b36bdc34eb0a26038d24454423129ab989970324d5566",
+  "git_commit": "8ff0128d77f409e5648129b4e0c016700723d4bc",
+  "date": "2026-12-26T23:09:20+00:00"
+}

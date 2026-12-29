@@ -1,0 +1,45 @@
+{
+ "L1": [
+  [["Hi, can I get 4 bagels and a dozen socks?", [["add", "bagels", 4], ["add", "socks", 12]]],
+   ["Make the second one 10.", [["update", "socks", 10]]],
+   ["Add 2 more of those.", [["add", "socks", 2]]],
+   ["Never mind that.", [["undo"]]]],
+  [["I need five forks, no wait, make that 6.", [["add", "forks", 6]]],
+   ["Get me the same amount of spoons.", [["add", "spoons", 6]]],
+   ["Sorry, I meant cups, not spoons.", [["undo"], ["add", "cups", 6]]],
+   ["Take 2 of the forks out.", [["remove", "forks", 2]]]],
+  [["Put twenty apples in the cart.", [["add", "apples", 20]]],
+   ["I'd also like half a dozen gloves.", [["add", "gloves", 6]]],
+   ["I don't need the first one anymore.", [["remove", "apples"]]],
+   ["Let's start over.", [["clear"]]]]
+ ],
+ "L2": [
+  [["Hi, can I get 2 bottles of ketchup and a dozen socks?", [["add", "ketchup", 2, "bottle"], ["add", "socks", 12]]],
+   ["Make the second one 10.", [["update", "socks", 10]]],
+   ["Add 2 more of those.", [["add", "socks", 2]]],
+   ["Never mind that.", [["undo"]]]],
+  [["I need 2 kg of apples, no wait, make that 3 kg.", [["add", "apples", 3, "kg"]]],
+   ["Get me the same amount of cherries.", [["add", "cherries", 3, "kg"]]],
+   ["Sorry, I meant bell peppers, not cherries.", [["undo"], ["add", "bell peppers", 3, "kg"]]],
+   ["Take 1 kg of the apples out.", [["remove", "apples", 1, "kg"]]]],
+  [["Put a bottle of gin in the cart.", [["add", "gin", 1, "bottle"]]],
+   ["I'd also like half a dozen gloves.", [["add", "gloves", 6]]],
+   ["I don't need the first one anymore.", [["remove", "gin"]]],
+   ["Let's start over.", [["clear"]]]]
+ ],
+ "L3": [
+  [["Hi, can I get 2 jars of pelquin honey and a dozen socks?", [["add", "honey", 2, "jar", {"brand": "pelquin"}], ["add", "socks", 12]]],
+   ["Make the first one 5 jars.", [["update", "honey", 5, "jar", {"brand": "pelquin"}]]],
+   ["Add 2 more jars of that.", [["add", "honey", 2, "jar", {"brand": "pelquin"}]]],
+   ["Never mind that.", [["undo"]]]],
+  [["I need 2 kg of small apples, no wait, make that 3 kg.", [["add", "apples", 3, "kg", {"size": "small"}]]],
+   ["The same again, but large.", [["add", "apples", 3, "kg", {"size": "large"}]]],
+   ["Sorry, I meant bell peppers, not apples.", [["undo"], ["add", "bell peppers", 3, "kg", {"size": "large"}]]],
+   ["Take 1 kg of the small apples out.", [["remove", "apples", 1, "kg", {"size": "small"}]]]],
+  [["Put 6 sesame bagels in the cart.", [["add", "bagels", 6, null, {"variant": "sesame"}]]],
+   ["Switch the bagels to plain.", [["update", "bagels", null, null, {"variant": "plain"}]]],
+   ["I don't need those anymore.", [["remove", "bagels", null, null, {"variant": "plain"}]]],
+   ["I'd like 8 gloves.", [["add", "gloves", 8]]],
+   ["Let's start over.", [["clear"]]]]
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "about": "Sentences written by a large language model for the training products and the pilot. {n} amount, {nx} amount and item, {of} amount of the item, {more} further amount of the item, {x} the item, {to} new value, {but} what is different, {p} new product, {b} the item compared with, {mm} many or much. do: fits after please or can you. say: a sentence of its own.",
+ "appended": {
+  "do": ["add {nx}", "add {nx} to my cart", "add {nx} to the cart", "put {nx} in the cart", "put {nx} in my cart", "put {nx} on my list", "put me down for {nx}", "throw in {nx}", "get me {nx}", "give me {nx}", "bring me {nx}", "order {nx}", "order {nx} for me", "pop {nx} in the cart", "grab {nx}", "grab me {nx}", "pick up {nx}", "include {nx}", "include {nx} in my order", "stick {nx} in the cart", "toss {nx} in the cart", "add {nx} to the order", "save {nx} for me", "find me {nx}"],
+  "say": ["I need {nx}", "I'd like {nx}", "I'll take {nx}", "I'll have {nx}", "I want {nx}", "I want to order {nx}", "I want to buy {nx}", "let me get {nx}", "let me have {nx}", "we need {nx}", "we could use {nx}", "I could use {nx}", "I'm looking for {nx}", "I'm after {nx}", "I'd love {nx}", "{nx}", "{nx} for me", "also {nx}", "I also need {nx}", "I was hoping to get {nx}", "I'm going to need {nx}", "I have to get {nx}", "{nx} should go in the cart", "I still need {nx}", "don't let me forget {nx}", "can I get {nx}?", "can I have {nx}?", "could I get {nx}?", "could I have {nx}?", "may I have {nx}?", "do you have {nx} for me?", "how about {nx}?"]
+ },
+ "merged": {
+  "do": ["add {more}", "add {more} to my cart", "add {more} to what I have", "get me {more}", "give me {more}", "throw in {more}", "put {more} in the cart", "put in {more}", "order {more}", "grab {more}", "include {more}", "add {nx} on top of what I have", "add {nx} on top", "increase {x} by {n}", "bump {x} up by {n}", "raise {x} by {n}", "pick up {more}"],
+  "say": ["I need {more}", "I'd like {more}", "I'll take {more}", "I want {more}", "let me get {more}", "we need {more}", "I could use {more}", "{more}", "I'm going to need {more}", "we'll need {more}", "I'll have {more}", "I also need {more}", "I want {nx} on top of what I already have", "can I get {more}?", "can I have {more}?", "could I get {more}?", "could we get {more}?", "may I have {more}?"]
+ },
+ "reduced": {
+  "do": ["remove {of}", "remove {nx}", "remove {nx} from my cart", "take {of} out", "take {nx} out", "take {nx} out of the cart", "take away {of}", "take {of} away", "drop {of}", "drop {nx}", "take {nx} off my list", "reduce {x} by {n}", "cut {x} by {n}", "knock {n} off {x}", "take {n} off {x}", "delete {of}"],
+  "say": ["I need {n} less of {x}", "I want {n} less of {x}", "we need {n} less of {x}", "I'd like {n} less of {x}", "I want to drop {of}", "I want to remove {of}", "I'd like to take {of} out", "I have {n} too much of {x}, take that out", "I want to cut {x} by {n}", "can we drop {of}?", "can we take {of} out?"]
+ },
+ "removed": {
+  "do": ["remove {x}", "remove {x} from my cart", "remove {x} from the cart", "take {x} out", "take {x} out of the cart", "take {x} off my list", "take {x} off the order", "drop {x}", "get rid of {x}", "leave {x} out", "delete {x}", "delete {x} from the cart", "cancel {x}", "skip {x}", "cross {x} off"],
+  "say": ["I don't need {x} anymore", "I don't need {x} after all", "I no longer need {x}", "I no longer want {x}", "I don't want {x} anymore", "I don't want {x} after all", "we don't need {x} anymore", "we can skip {x}", "I can do without {x}", "I've decided I don't want {x}", "I'd like to drop {x}", "I want to take {x} out", "I want to get rid of {x}", "can we drop {x}?", "can we leave {x} out?"]
+ },
+ "changed": {
+  "do": ["change {x} to {n}", "make {x} {n}", "set {x} to {n}", "update {x} to {n}", "switch {x} to {n}", "adjust {x} to {n}", "change the amount of {x} to {n}", "set the amount of {x} to {n}", "change the quantity of {x} to {n}", "set the quantity of {x} to {n}", "correct {x} to {n}", "make the amount of {x} {n}"],
+  "say": ["{x} should be {n}", "I want {of} in total", "I'd like {of} in total", "I need {of} in total", "the amount of {x} should be {n}", "I want to change {x} to {n}", "I'd like to change {x} to {n}", "I'd like to set {x} to {n}", "I want to make {x} {n}", "let's make {x} {n}", "let's go with {of} instead", "let's change {x} to {n}", "I'd rather have {of} in total", "can we make {x} {n}?", "can we change {x} to {n}?"]
+ },
+ "attribute": {
+  "do": ["change {x} to {to}", "switch {x} to {to}", "update {x} to {to}", "make {x} {to}", "change {x} in my cart to {to}", "swap {x} over to {to}"],
+  "say": ["{x} should be {to}", "I want {x} to be {to}", "I'd like {x} to be {to}", "I want to change {x} to {to}", "I'd like to switch {x} to {to}", "let's make {x} {to}", "let's switch {x} to {to}", "let's change {x} to {to}", "I'd rather have {x} {but}", "can we make {x} {to}?", "can we switch {x} to {to}?"]
+ },
+ "undone": {
+  "do": ["undo that", "undo that last change", "undo the last change", "undo what I just said", "undo that last step", "revert that", "revert the last change", "take that back", "go back to how it was", "go back to how the cart was before", "put it back the way it was", "put things back how they were, undo that", "reverse that", "reverse the last change", "go back a step", "roll that back", "forget that last change", "scratch that last change", "restore the cart to how it was before that"],
+  "say": ["never mind that", "scratch that", "forget that", "forget I said that", "never mind, go back to how it was", "I take that back", "let's undo that", "let's go back to how it was", "I want to undo that", "I'd like to undo the last change", "actually, undo that", "that wasn't right, undo it", "I didn't want that, undo it", "undo", "that last change was a mistake, undo it", "can we undo that?", "can we go back to how it was?", "can I take that back?"]
+ },
+ "undone_all": {
+  "do": ["undo all the things I just asked for", "undo my last message completely", "undo each thing I just said", "undo all of my last message", "revert everything I just asked for", "reverse all of those changes", "roll back all of those changes", "reverse all the things I just asked for", "undo every change I just made", "go back to how the cart was before my last message", "go back to where we were before my last message", "forget all the changes from my last message"],
+  "say": ["forget all of that", "scratch all of that", "never mind my whole last message", "forget my whole last message", "let's undo everything I just said", "let's go back to how the cart was before my last message", "I want to reverse all of those changes", "I'd like to undo every change I just made", "all of that was a mistake, undo everything I just asked for", "we should undo everything I just said", "you can forget all the things I just asked for", "I'd rather go back to how it was before my last message"]
+ },
+ "cleared": {
+  "do": ["empty the cart", "empty my cart", "clear the cart", "clear my cart", "clear everything", "clear it all out", "empty the whole cart", "get rid of everything", "remove everything", "remove everything from my cart", "take everything out of the cart", "delete everything in my cart", "clear the whole list", "start over with an empty cart"],
+  "say": ["let's start over", "let's start over with an empty cart", "let's start from scratch", "I want to start fresh", "I want to start over", "I'd like to start from scratch", "I want an empty cart", "I don't want any of this, clear the cart", "I don't need anything in the cart anymore, clear it", "everything can go, empty the cart", "can we start over?", "can we clear the whole cart?"]
+ },
+ "same_product_named": {
+  "do": ["add the same amount of {p} as {b}", "add as {mm} {p} as {b}", "add just as {mm} {p} as {b}", "add {p} too, the same amount as {b}", "add {p}, as {mm} as {b}", "put in the same amount of {p} as {b}", "get me the same amount of {p} as {b}", "get me as {mm} {p} as {b}", "order as {mm} {p} as {b}", "throw in the same amount of {p} as {b}", "include {p} too, as {mm} as {b}"],
+  "say": ["I need the same amount of {p} as {b}", "I need as {mm} {p} as {b}", "I'd like the same amount of {p} as {b}", "I want as {mm} {p} as {b}", "I also want {p}, the same amount as {b}", "I also need {p}, as {mm} as {b}", "{p} too, same amount as {b}", "also {p}, as {mm} as {b}", "we need as {mm} {p} as {b}", "I'll take the same amount of {p} as {b}", "can I get the same amount of {p} as {b}?", "can I have as {mm} {p} as {b}?"]
+ },
+ "same_product": {
+  "do": ["add the same amount of {p}", "add just as {mm} {p}", "add {p} too, the same amount", "add {p} as well, same amount", "get me the same amount of {p}", "get me just as {mm} {p}", "put in the same amount of {p}", "throw in the same amount of {p}", "order the same amount of {p} too", "include the same amount of {p}"],
+  "say": ["I need the same amount of {p}", "I need just as {mm} {p}", "I'd like the same amount of {p} too", "I also want the same amount of {p}", "I also need {p}, same amount", "{p} too, same amount", "also {p}, just as {mm}", "we need the same amount of {p} as well", "I'll take the same amount of {p}", "can I get the same amount of {p}?", "can I have just as {mm} {p}?"]
+ },
+ "same_value_named": {
+  "do": ["add the same as {b}, but {but}", "add the same amount as {b} again, but {but}", "add the same thing as {b}, only {but}", "get me the same as {b}, but {but}", "get me the same amount as {b} again, only {but} this time", "order the same as {b}, but {but}", "keep {b} and add the same amount {but}", "throw in the same as {b}, but {but}"],
+  "say": ["I also want the same as {b}, but {but}", "I also need the same as {b}, but {but}", "I'd like the same as {b} once again, but {but}", "I need the same amount as {b} again, but {but}", "I'll take the same as {b} too, but {but}", "also the same as {b}, but {but}", "we need the same as {b} as well, but {but}", "can I get the same as {b} too, but {but}?", "can I also have the same as {b}, only {but}?"]
+ },
+ "same_value": {
+  "do": ["add the same again, but {but}", "add the same amount again, but {but}", "add the same thing again, only {but}", "add the same amount {but} as well", "get me the same again, but {but}", "get me the same again, only {but} this time", "order the same again, but {but}", "keep that and add the same amount {but}", "throw in the same again, but {but}"],
+  "say": ["I also want the same, but {but}", "I also need the same, but {but}", "I'd like the same again, but {but}", "I need the same amount again, but {but}", "I'll take the same again, but {but}", "also the same, but {but}", "the same again {but}, please add that too", "we need the same as well, but {but}", "can I get the same again, but {but}?", "can I also have the same, only {but}?"]
+ },
+ "slip": {
+  "any": ["{wrong}, no wait, {right}", "{wrong}, sorry, I meant {right}", "{wrong}, no, sorry, {right}", "{wrong}. Actually, no, {right}", "{wrong}. Oops, no, {right}", "{wrong}. Scratch that, {right}", "{wrong}, I mean {right}", "{wrong}, my mistake, {right}", "{wrong}. Wait, that's wrong, {right}", "{wrong}. No, that's not what I want, {right}"],
+  "quantity": ["{wrong}, no wait, make that {n}", "{wrong}, sorry, I meant {n}", "{wrong}. Actually, no, {n}", "{wrong}, I mean {n}", "{wrong}. Oops, I meant {n}", "{wrong}, no, sorry, {n}", "{wrong}, or no, rather {n}", "{wrong}. Wait, no, it should be {n}"],
+  "product": ["{wrong}, no wait, I meant {p}", "{wrong}, sorry, I meant {p}", "{wrong}. Oops, wrong item, I meant {p}", "{wrong}. Actually, no, I meant {p}", "{wrong}, I mean {p}", "{wrong}. Wait, no, not that, I meant {p}"]
+ },
+ "mistake": {
+  "any": ["Sorry, that was a mistake. {right} instead", "Oops, that was wrong. I meant: {right}", "No, not that. I meant: {right}", "Wait, that's not right. I meant: {right}", "Sorry, I said that wrong. I meant: {right}", "My mistake, that was wrong. {right} instead", "Actually, that's not what I meant. {right} instead", "Hold on, I got that wrong. {right} instead"],
+  "quantity": ["Sorry, I got the amount wrong. I meant {n}, not {wn}", "Oops, wrong amount just now. It should have been {n}, not {wn}", "No wait, I meant {n} just now, not {wn}", "Sorry, not {wn}. I meant {n}", "My mistake, I said {wn} but I meant {n}", "Hold on, I said {wn}, it should have been {n}", "Actually, I meant {n} there, not {wn}"],
+  "product": ["Sorry, I said the wrong item. I meant {p}, not {wp}", "Oops, not {wp}. I meant {p}", "No wait, I meant {p} just now, not {wp}", "My mistake, I said {wp} but I meant {p}", "Hold on, I said {wp}, it should have been {p}", "Actually, I meant {p} there, not {wp}"]
+ },
+ "voices": [
+  {"name": "plain", "do": ["{v}.", "{v}.", "please {v}."], "say": ["{s}."]},
+  {"name": "polite", "do": ["could you {v}, please?", "could you please {v}?", "would you {v}, please?", "please {v}.", "please {v}, thank you.", "can you {v}, please?"], "say": ["{s}, please.", "{s}, thank you.", "{s}, if you don't mind."]},
+  {"name": "hurried", "do": ["{v}", "{v}, quick", "quickly, {v}", "{v}, I'm in a rush"], "say": ["{s}", "{s}, quick", "in a rush, {s}"]},
+  {"name": "chatty", "do": ["{remark} {v}.", "{remark} Can you {v}?", "{remark} Could you {v}?", "{remark} Anyway, {v}."], "say": ["{remark} {s}.", "{remark} So, {s}.", "{remark} Anyway, {s}."]},
+  {"name": "planner", "do": ["{v}.", "next, {v}.", "next on my list: {v}.", "now {v}.", "okay, {v}."], "say": ["{s}.", "next, {s}.", "according to my list, {s}.", "let me check. {s}."]},
+  {"name": "phone", "lower": true, "do": ["{v}", "hey {v}", "ok {v}", "{v} thanks", "{v} please", "yeah {v}"], "say": ["{s}", "hey {s}", "ok {s}", "{s} thanks", "so {s}"]},
+  {"name": "formal", "do": ["please {v}.", "kindly {v}.", "I would like you to {v}.", "I would ask you to {v}.", "would you please {v}?", "I request that you {v}."], "say": ["{s}.", "good day, {s}.", "to be precise, {s}."]},
+  {"name": "family", "do": ["can you {v} for us?", "please {v}, the kids are waiting.", "{v}, dear.", "okay, {v}, it's for the family."], "say": ["{s}, it's for the family.", "{s}.", "the kids asked, so {s}.", "{s}, everyone is coming over."]},
+  {"name": "voice", "do": ["can you {v}?", "okay, {v}.", "hi, {v}.", "hello, can you {v}?", "{v} for me.", "hey, {v}."], "say": ["hi, {s}.", "okay, {s}.", "hello, {s}.", "{s}."]},
+  {"name": "cheerful", "do": ["great, {v}!", "{v}!", "perfect, now {v}!", "awesome, please {v}!", "lovely, {v}!"], "say": ["{s}!", "great, {s}!", "yay, {s}!", "perfect, {s}!"]},
+  {"name": "older", "do": ["would you be so kind as to {v}?", "I should be glad if you could {v}.", "might I ask you to {v}?", "if it isn't too much trouble, please {v}.", "be a dear and {v}."], "say": ["I hope you don't mind, but {s}.", "pardon me, {s}.", "{s}, if I may."]},
+  {"name": "matter of fact", "do": ["{v}.", "right, {v}.", "{v}, that's it.", "just {v}."], "say": ["{s}.", "{s}, that's all.", "right, {s}.", "simple: {s}."]}
+ ],
+ "remarks": ["What a day.", "It's raining cats and dogs here.", "I just got home from work.", "Hope you're doing well.", "It's so nice out today.", "I finally have a moment to sit down.", "My neighbour just stopped by.", "The traffic was awful today.", "We have guests this weekend.", "I almost forgot about this.", "It's been a long week.", "I love shopping from the sofa.", "The kids are finally asleep.", "I'm planning ahead for once.", "My sister gave me an idea.", "I'm so glad it's Friday.", "It's freezing outside.", "Where does the time go.", "I've been running around all morning.", "The house is a mess right now."],
+ "spoken": {
+  "start": ["um,", "uh,", "well,", "okay so,", "hmm,", "so,", "let me see,", "let me think,", "oh,", "ah,", "right, um,", "er,", "okay, uh,", "yeah,", "so yeah,", "alright,", "hi, um,", "hey, uh,", "oh, and,", "you know what,"],
+  "middle": ["um,", "uh,", "er,", "you know,", "let me see,", "let me think,", "hmm,", "like,", "what was it,", "how do I say it,", "well,", "erm,"],
+  "end": ["thanks a lot", "thank you so much", "if you could", "if that's okay", "yeah", "thanks", "I think", "okay", "if you don't mind", "that would be great", "please and thank you", "you know", "cheers", "that would help me out", "if that works"]
+ }
+}

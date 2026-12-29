@@ -1,0 +1,98 @@
+[
+ {
+  "name": "student",
+  "voice": "Young and informal, everyday slang but no misspellings.",
+  "forms": [
+   "an informal request",
+   "a short statement"
+  ]
+ },
+ {
+  "name": "caterer",
+  "voice": "Professional buyer, brisk and exact.",
+  "forms": [
+   "an order as given to a supplier",
+   "a brief instruction"
+  ]
+ },
+ {
+  "name": "shy",
+  "voice": "A little apologetic about asking.",
+  "forms": [
+   "a careful request that starts with sorry to bother you or if it's okay",
+   "a soft question"
+  ]
+ },
+ {
+  "name": "texter",
+  "voice": "Writes like in a chat with a friend.",
+  "forms": [
+   "a chat message in fragments",
+   "a casual question"
+  ]
+ },
+ {
+  "name": "cook",
+  "voice": "Thinks aloud about cooking tonight, without naming other products or amounts.",
+  "forms": [
+   "a sentence that mentions cooking or the kitchen",
+   "a request made in passing"
+  ]
+ },
+ {
+  "name": "minimal",
+  "voice": "Hardly any words.",
+  "forms": [
+   "only what is needed, no full sentence",
+   "one very short sentence"
+  ]
+ },
+ {
+  "name": "storyteller",
+  "voice": "Gives a short reason that names no product or amount.",
+  "forms": [
+   "a reason, then the request",
+   "the request, then a reason"
+  ]
+ },
+ {
+  "name": "assistant user",
+  "voice": "Addresses the assistant directly.",
+  "forms": [
+   "a request that starts by addressing the assistant",
+   "a direct instruction"
+  ]
+ },
+ {
+  "name": "gentle",
+  "voice": "Calm and kind.",
+  "forms": [
+   "a kind request",
+   "a sentence that starts with it would be great if"
+  ]
+ },
+ {
+  "name": "office",
+  "voice": "Orders for an office, neutral tone.",
+  "forms": [
+   "a request on behalf of the team",
+   "a short statement of what is needed"
+  ]
+ },
+ {
+  "name": "blunt",
+  "voice": "Curt, no politeness at all.",
+  "forms": [
+   "a blunt command",
+   "a blunt statement"
+  ]
+ },
+ {
+  "name": "thoughtful",
+  "voice": "Has just thought about it and states the decision.",
+  "forms": [
+   "a sentence that starts with a phrase like I've decided or I think",
+   "a calm command"
+  ]
+ }
+]

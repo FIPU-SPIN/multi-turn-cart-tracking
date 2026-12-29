@@ -1,0 +1,98 @@
+[
+ {
+  "name": "plain",
+  "voice": "Neutral and direct, everyday words.",
+  "forms": [
+   "a short command",
+   "a sentence that starts with I need or I want"
+  ]
+ },
+ {
+  "name": "polite",
+  "voice": "Friendly and polite, uses please or thank you.",
+  "forms": [
+   "a question such as could you or would you",
+   "a command with please"
+  ]
+ },
+ {
+  "name": "hurried",
+  "voice": "In a hurry, as few words as possible.",
+  "forms": [
+   "only the key words, without a full sentence",
+   "a very short command"
+  ]
+ },
+ {
+  "name": "chatty",
+  "voice": "Relaxed and talkative, with a short friendly remark that has nothing to do with products.",
+  "forms": [
+   "a full sentence with a remark in front",
+   "a question"
+  ]
+ },
+ {
+  "name": "planner",
+  "voice": "Organised, sounds like reading from a list.",
+  "forms": [
+   "a short command",
+   "a statement of what goes on the list"
+  ]
+ },
+ {
+  "name": "phone",
+  "voice": "Typed on a phone: casual, lowercase, hardly any punctuation.",
+  "forms": [
+   "a short casual command",
+   "only the key words, without a full sentence"
+  ]
+ },
+ {
+  "name": "formal",
+  "voice": "Correct and businesslike.",
+  "forms": [
+   "a full, formal request",
+   "a sentence that starts with I would like"
+  ]
+ },
+ {
+  "name": "family",
+  "voice": "A parent shopping for the family, warm tone, no other products or amounts.",
+  "forms": [
+   "a sentence that starts with we",
+   "a command"
+  ]
+ },
+ {
+  "name": "voice",
+  "voice": "Speaks to a voice assistant, complete spoken sentences.",
+  "forms": [
+   "a spoken command",
+   "a question that starts with can you"
+  ]
+ },
+ {
+  "name": "cheerful",
+  "voice": "Upbeat, may use an exclamation mark.",
+  "forms": [
+   "a cheerful command",
+   "a sentence that starts with let's"
+  ]
+ },
+ {
+  "name": "older",
+  "voice": "Takes their time, slightly old-fashioned courtesy.",
+  "forms": [
+   "a courteous request",
+   "a sentence that starts with I should like or I'd be glad"
+  ]
+ },
+ {
+  "name": "matter of fact",
+  "voice": "States what should happen instead of asking.",
+  "forms": [
+   "a statement about what the cart should be like",
+   "a short command"
+  ]
+ }
+]

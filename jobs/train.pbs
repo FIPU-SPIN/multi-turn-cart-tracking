@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N mtc_train
+#PBS -q gpu
+#PBS -l select=1:ncpus=8:ngpus=1:mem=100gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -m n
+# Trains one adapter and scores it on the VALIDATION conversations. Usage:
+# qsub -v MODEL=qwen3.5-2b,SETUP=B jobs/train.pbs
+# TOKENS: how much goes through the model at once. It changes speed and memory, not the training steps.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+module purge
+module load utils/python/3.12.2
+# Own environment only, never ~/.local. Models come from the cache, so no internet is needed.
+export PYTHONPATH="$PWD/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export HF_HOME="$HOME/.cache/huggingface" HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false
+export PYTORCH_ALLOC_CONF=expandable_segments:True VLLM_NO_USAGE_STATS=1 VLLM_WORKER_MULTIPROC_METHOD=spawn
+export no_proxy="localhost,127.0.0.1,::1" NO_PROXY="localhost,127.0.0.1,::1"
+# vLLM compiles a CUDA module on first use
+export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/24.11/cuda/12.6
+export PATH="$PWD/envs/serve/bin:/opt/rh/gcc-toolset-13/root/usr/bin:$CUDA_HOME/bin:$PATH"
+export CPATH=/opt/nvidia/hpc_sdk/Linux_x86_64/24.11/math_libs/12.6/include USE_HUB_KERNELS=NO
+T=envs/train/bin/python; PY=envs/serve/bin/python; A=models/lora/$MODEL/$SETUP/seed${SEED:-42}
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) model=$MODEL setup=$SETUP seed=${SEED:-42} commit=$(git describe --always --dirty)"
+nvidia-smi -L
+for e in $T $PY; do $e -c "import torch; assert torch.cuda.is_available(); print(torch.__version__)"; done
+$T -m training.train data/training-1.0 --model "$MODEL" --setup "$SETUP" --seed "${SEED:-42}" --out "$A" --checkpointing --tokens "${TOKENS:-8192}"
+E=$($T -c "import json; print(json.load(open('$A/train.json'))['best_epoch'])")
+W=$(mktemp -d "${TMPDIR:?}/merged.XXXXXX"); trap 'rm -rf "$W"' EXIT
+$T -m training.merge "$MODEL" "$A/epoch$E" "$W/model"
+$PY -m evaluation.run data/training-1.0/val.jsonl --model "$MODEL" --out "results/val-1.0-lora/seed${SEED:-42}" --modes free --setup "$SETUP" --trained "$W/model" --adapter "$A/epoch$E"
+echo "[$(date)] finished OK"

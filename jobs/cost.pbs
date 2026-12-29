@@ -1,0 +1,40 @@
+#!/bin/bash
+#PBS -N mtc_cost
+#PBS -q gpu
+#PBS -l select=1:ncpus=8:ngpus=1:mem=100gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -m n
+# Time and energy per message, one request at a time. Usage:
+# qsub -v MODEL=qwen3.5-2b,KIND=few-shot jobs/cost.pbs   (or KIND=lora; N=3 and OUT=... for a trial)
+# Can be submitted again with the same values: finished files are kept.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+module purge
+module load utils/python/3.12.2
+# Own environment only, never ~/.local. Models come from the cache, so no internet is needed.
+export PYTHONPATH="$PWD/src" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export HF_HOME="$HOME/.cache/huggingface" HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false
+export PYTORCH_ALLOC_CONF=expandable_segments:True VLLM_NO_USAGE_STATS=1 VLLM_WORKER_MULTIPROC_METHOD=spawn
+export no_proxy="localhost,127.0.0.1,::1" NO_PROXY="localhost,127.0.0.1,::1"
+# vLLM compiles a CUDA module on first use
+export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/24.11/cuda/12.6
+export PATH="$PWD/envs/serve/bin:/opt/rh/gcc-toolset-13/root/usr/bin:$CUDA_HOME/bin:$PATH"
+export CPATH=/opt/nvidia/hpc_sdk/Linux_x86_64/24.11/math_libs/12.6/include USE_HUB_KERNELS=NO
+T=envs/train/bin/python; PY=envs/serve/bin/python
+DATA=data/benchmark-1.0/test.jsonl; OUT=${OUT:-results/cost-1.0}/$KIND
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) model=$MODEL kind=$KIND out=$OUT commit=$(git describe --always --dirty)"
+nvidia-smi -L
+if [ "$KIND" = few-shot ]; then
+  $PY -m evaluation.cost "$DATA" --model "$MODEL" --out "$OUT" --conversations "${N:-100}"
+else
+  W=$(mktemp -d "${TMPDIR:?}/merged.XXXXXX"); trap 'rm -rf "$W"' EXIT
+  for SETUP in A B C; do
+    A=models/lora/$MODEL/$SETUP/seed42
+    E=$($T -c "import json; print(json.load(open('$A/train.json'))['best_epoch'])")
+    $T -m training.merge "$MODEL" "$A/epoch$E" "$W/$SETUP"
+    $PY -m evaluation.cost "$DATA" --model "$MODEL" --out "$OUT" --conversations "${N:-100}" --setup "$SETUP" --trained "$W/$SETUP" --adapter "$A/epoch$E"
+    rm -rf "$W/$SETUP"
+  done
+fi
+echo "[$(date)] finished OK"
