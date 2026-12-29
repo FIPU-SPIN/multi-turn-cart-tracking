@@ -1,7 +1,7 @@
 """The numbers of the final analysis."""
 import pytest
 
-from evaluation.analysis import alive, average, combine, compare, drops, field_f1, limit, seed_folders
+from evaluation.analysis import alive, average, by_length, combine, compare, drops, field_f1, limit, seed_folders
 from sim.schema import Attributes, Line
 
 
@@ -87,3 +87,9 @@ def test_setups_are_compared_on_the_same_conversations_in_every_seed():
 def test_seeds_are_named_on_the_command_line():
     assert seed_folders("results/x") == {"": "results/x"}
     assert seed_folders("42:results/x,43:results/y") == {"42": "results/x", "43": "results/y"}
+
+
+def test_carts_are_shared_out_by_the_length_of_the_conversation():
+    carts = lambda cell, marks: [{"cell": cell, "correct": m == "x"} for m in marks]
+    found = by_length(carts("core-t1-L1-explicit", "xx") + carts("core-t10-L1-mixed", "x-") + carts("core-t10-L3-mixed", "--"))
+    assert found == {1: 1.0, 10: 0.25}

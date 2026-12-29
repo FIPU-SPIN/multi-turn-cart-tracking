@@ -1,8 +1,9 @@
-"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=42:FOLDER,43:FOLDER
+"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=42:FOLDER,43:FOLDER [--second]
 
 Writes OUT/numbers.json, which the figures are drawn from, and OUT/analysis.md. With several seeds, "lora" holds their
 mean and "by seed" every single one. Intervals come from drawing conversations again, with the answers of all seeds together.
 They do not cover how much the result changes from seed to seed. For that, look at the lowest and highest seed.
+--second counts carts with score.same_words, which forgives another split of product and variant. The main score is strict.
 """
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ import json
 import random
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from evaluation.prompts import SETUPS
 from evaluation.report import table
 from evaluation.run import MODELS, MODES
 from evaluation.tables import by_talk, interval_of, recovery, successes
+from sim.cart import same_cart
 from sim.conversation import conversation_from_dict
 from sim.schema import ATTRIBUTE_FIELDS, LEVELS, Cart, cart_from_json
 from writer.work import load_rows
@@ -152,8 +154,16 @@ def _split(cell: str) -> tuple[int, str, str]:
     return int(length[1:]), level, references
 
 
-def _free(rows: Sequence[dict], results: Sequence[dict]) -> dict:
-    scored = score.turns(rows, results)
+def by_length(core: Sequence[dict]) -> dict[int, float]:
+    """Share of correct carts by the number of messages in the conversation."""
+    marks = defaultdict(list)
+    for s in core:
+        marks[_split(s["cell"])[0]].append(s["correct"])
+    return {n: sum(v) / len(v) for n, v in sorted(marks.items())}
+
+
+def _free(rows: Sequence[dict], results: Sequence[dict], same: Callable[[Cart, Cart], bool]) -> dict:
+    scored = score.turns(rows, results, same)
     cells = defaultdict(list)
     for s in scored:
         cells[s["cell"]].append(s)
@@ -171,6 +181,7 @@ def _free(rows: Sequence[dict], results: Sequence[dict]) -> dict:
     return {
         "all": _share(scored), "core": _share(core), "core interval": None, "conversations": sum(good) / len(good),
         "levels": {level: _share([s for s in core if f"-{level}-" in s["cell"]]) for level in LEVELS},
+        "lengths": by_length(core),
         "after a wrong cart": after[0] / after[1] if after[1] else None,
         "cells": {c: _share(v) for c, v in cells.items()},
         "limits": None, "drops": None, "alive": alive(long), "by message": _by_message(long),
@@ -184,8 +195,8 @@ def _by_message(long: Sequence[dict]) -> list[float]:
     return [_share([s for s in long if s["turn"] == n]) for n in range(1, 11)]
 
 
-def _gold(rows: Sequence[dict], results: Sequence[dict]) -> dict:
-    scored = score.turns(rows, results)
+def _gold(rows: Sequence[dict], results: Sequence[dict], same: Callable[[Cart, Cart], bool]) -> dict:
+    scored = score.turns(rows, results, same)
     made = {}
     for level in ("L2", "L3"):
         part = [s for s in scored if f"-{level}-" in s["cell"]]
@@ -196,16 +207,17 @@ def _gold(rows: Sequence[dict], results: Sequence[dict]) -> dict:
     }
 
 
-def _job(job: tuple[Path, Path, str]) -> dict:
-    data, file, mode = job
-    return (_free if mode == "free" else _gold)(load_rows(data), load_rows(file))
+def _job(job: tuple[Path, Path, str, bool]) -> dict:
+    data, file, mode, second = job
+    return (_free if mode == "free" else _gold)(load_rows(data), load_rows(file), score.same_words if second else same_cart)
 
 
 def main() -> None:
-    data, out = Path(sys.argv[1]), Path(sys.argv[2])
-    folders = {kind: seed_folders(text) for kind, text in (a.split("=", 1) for a in sys.argv[3:])}
+    second, args = "--second" in sys.argv, [a for a in sys.argv[1:] if a != "--second"]
+    data, out = Path(args[0]), Path(args[1])
+    folders = {kind: seed_folders(text) for kind, text in (a.split("=", 1) for a in args[2:])}
     jobs = {
-        (kind, m, s, mode, seed): (data, path, mode) for kind, seeds in folders.items() for m in MODELS for s in SETUPS
+        (kind, m, s, mode, seed): (data, path, mode, second) for kind, seeds in folders.items() for m in MODELS for s in SETUPS
         for mode in MODES for seed, folder in seeds.items() if (path := Path(folder) / f"{m}-{s}-{mode}.jsonl").exists()
     }
     runs = defaultdict(dict)

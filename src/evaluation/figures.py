@@ -29,6 +29,7 @@ BINS = [
     (0.80, "#b6d5f8", INK, "80 to 90%"), (0.0, "#f3f3f3", SOFT, "under 80%"),
 ]
 MISTAKES = {
+    "split differently": ("name and variant split", "#c2418c"),
     "written differently": ("spelled differently", "#257de0"), "shortened": ("shortened name", "#f47230"),
     "wrong brand": ("wrong brand", "#00b894"), "other mistake": ("other mistake", "#f2a600"),
 }
@@ -174,7 +175,7 @@ def mistakes(numbers: dict):
     ax.grid(axis="x", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.legend(handles=[Patch(color=c, label=n) for n, c in MISTAKES.values()], loc="lower center", ncol=4)
+    fig.legend(handles=[Patch(color=c, label=n) for n, c in MISTAKES.values()], loc="lower center", ncol=5)
     return fig
 
 

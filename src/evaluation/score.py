@@ -4,13 +4,25 @@ from __future__ import annotations
 import random
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 
 from sim.cart import same_cart
 from sim.conversation import conversation_from_dict
-from sim.schema import ATTRIBUTE_FIELDS, Cart, cart_from_json
+from sim.schema import ATTRIBUTE_FIELDS, Cart, Line, cart_from_json, normalize_text
 
 
-def turns(rows: Sequence[dict], results: Sequence[dict]) -> list[dict]:
+def same_words(a: Cart, b: Cart) -> bool:
+    """The second score: like same_cart, but "jasmine tea" is the same as "tea" with the variant "jasmine".
+    The words of product and variant are compared together, in any order."""
+    return same_cart(tuple(map(_unsplit, a)), tuple(map(_unsplit, b)))
+
+
+def _unsplit(line: Line) -> Line:
+    words = normalize_text(line.product + " " + (line.attributes.variant or "")).split()
+    return replace(line, product=" ".join(sorted(words)), attributes=replace(line.attributes, variant=None))
+
+
+def turns(rows: Sequence[dict], results: Sequence[dict], same: Callable[[Cart, Cart], bool] = same_cart) -> list[dict]:
     """One record per turn, in the order of the results. rows may hold more conversations."""
     by_id = {row["conversation"]["id"]: row for row in rows}
     out = []
@@ -18,7 +30,7 @@ def turns(rows: Sequence[dict], results: Sequence[dict]) -> list[dict]:
         conv = conversation_from_dict(by_id[result["id"]]["conversation"])
         for t, (turn, got) in enumerate(zip(conv.turns, result["turns"], strict=True), start=1):
             cart = cart_from_json(got["cart"], conv.spec.level)
-            correct = got["valid"] and same_cart(cart, turn.cart)
+            correct = got["valid"] and same(cart, turn.cart)
             kinds = "correction" if turn.correction else "+".join(dict.fromkeys(r.kind for r in turn.refs))
             unsaid, made_up = _made_up(turn.cart, cart, conv.spec.level)
             out.append({

@@ -15,12 +15,13 @@ from pathlib import Path
 from evaluation.prompts import SETUPS
 from evaluation.report import table
 from evaluation.run import MODELS
+from evaluation.score import same_words
 from sim.cart import same_cart
 from sim.conversation import conversation_from_dict
 from sim.schema import Cart, Line, cart_from_json
 from writer.work import load_rows
 
-KINDS = ("correct", "written differently", "shortened", "wrong brand", "other mistake")
+KINDS = ("correct", "split differently", "written differently", "shortened", "wrong brand", "other mistake")
 
 
 def _words(name: str | None) -> list[str]:
@@ -32,8 +33,13 @@ def _joined(name: str) -> str:
     return "".join(word.removesuffix("s") for word in _words(name))
 
 
+def _all_words(line: Line) -> list[str]:
+    """The words of product and variant in any order, without hyphens and plural endings."""
+    return sorted(word.removesuffix("s") for word in _words(line.product) + _words(line.attributes.variant))
+
+
 def slip(gold: Line, line: Line) -> int | None:
-    """0: the same line, 1: the name is written differently, 2: words at its start are missing,
+    """0: the same line, 1: the name is written or split differently, 2: words at its start are missing,
     3: another brand name (with any slip in the name), None: another line."""
     a, b = gold.attributes, line.attributes
     if a.brand and b.brand and _words(a.brand) != _words(b.brand):
@@ -42,6 +48,8 @@ def slip(gold: Line, line: Line) -> int | None:
         return None
     if _words(a.variant) == _words(b.variant) and _joined(gold.product) == _joined(line.product):
         return int(" ".join(gold.product.lower().split()) != " ".join(line.product.lower().split()))
+    if _all_words(gold) == _all_words(line):
+        return 1
     full, short = _words(gold.product), _words(line.product)
     lost = full[: len(full) - len(short)]
     if short and lost and _joined(" ".join(full[len(lost) :])) == _joined(line.product):
@@ -52,20 +60,23 @@ def slip(gold: Line, line: Line) -> int | None:
 
 
 def kind(gold: Cart, cart: Cart, valid: bool) -> str:
-    """The worst slip of the cart, or another mistake."""
+    """The worst slip of the cart, or another mistake. "split differently" are exactly the carts that only the
+    second score accepts: nothing else is wrong in them."""
     if valid and same_cart(cart, gold):
         return KINDS[0]
+    if valid and same_words(cart, gold):
+        return KINDS[1]
     if not valid or len(gold) != len(cart):
-        return KINDS[4]
+        return KINDS[-1]
     left, worst = list(cart), 0
     for want in gold:
         found = [(s, n) for n, line in enumerate(left) if (s := slip(want, line)) is not None]
         if not found:
-            return KINDS[4]
+            return KINDS[-1]
         s, n = min(found)
         worst = max(worst, s)
         left.pop(n)
-    return KINDS[max(worst, 1)]
+    return KINDS[max(worst, 1) + 1]
 
 
 def count(rows: Sequence[dict], results: Sequence[dict]) -> dict[str, Counter]:

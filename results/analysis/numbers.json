@@ -41,6 +41,12 @@
       "L2": 0.12837837837837837,
       "L3": 0.07756756756756757
      },
+     "lengths": {
+      "1": 0.4716666666666667,
+      "3": 0.2875,
+      "5": 0.21916666666666668,
+      "10": 0.1285
+     },
      "after a wrong cart": 0.039703949643771184,
      "cells": {
       "core-t1-L1-explicit": 0.92,
@@ -183,9 +189,10 @@
      },
      "mistakes": {
       "correct": 4175,
-      "shortened": 145,
-      "other mistake": 17794,
-      "written differently": 84,
+      "shortened": 141,
+      "other mistake": 17750,
+      "written differently": 87,
+      "split differently": 45,
       "wrong brand": 2
      }
     }
@@ -229,6 +236,12 @@
       "L1": 0.5267567567567567,
       "L2": 0.29783783783783785,
       "L3": 0.14216216216216215
+     },
+     "lengths": {
+      "1": 0.455,
+      "3": 0.41305555555555556,
+      "5": 0.3505,
+      "10": 0.27425
      },
      "after a wrong cart": 0.05431336559319206,
      "cells": {
@@ -374,8 +387,9 @@
       "correct": 7154,
       "shortened": 344,
       "written differently": 603,
-      "other mistake": 14097,
-      "wrong brand": 2
+      "other mistake": 14058,
+      "split differently": 36,
+      "wrong brand": 5
      }
     }
    },
@@ -418,6 +432,12 @@
       "L1": 0.3091891891891892,
       "L2": 0.2668918918918919,
       "L3": 0.12945945945945947
+     },
+     "lengths": {
+      "1": 0.43833333333333335,
+      "3": 0.3425,
+      "5": 0.2695,
+      "10": 0.17566666666666667
      },
      "after a wrong cart": 0.050606840750275835,
      "cells": {
@@ -562,8 +582,9 @@
      "mistakes": {
       "correct": 5221,
       "shortened": 264,
-      "other mistake": 16400,
+      "other mistake": 16376,
       "written differently": 309,
+      "split differently": 24,
       "wrong brand": 6
      }
     }
@@ -609,6 +630,12 @@
       "L1": 0.6982432432432433,
       "L2": 0.47243243243243244,
       "L3": 0.19256756756756757
+     },
+     "lengths": {
+      "1": 0.665,
+      "3": 0.5833333333333334,
+      "5": 0.5068333333333334,
+      "10": 0.379
      },
      "after a wrong cart": 0.06714300725018388,
      "cells": {
@@ -752,9 +779,10 @@
      },
      "mistakes": {
       "correct": 10088,
-      "shortened": 337,
-      "other mistake": 11739,
-      "written differently": 36
+      "shortened": 318,
+      "other mistake": 11579,
+      "split differently": 178,
+      "written differently": 37
      }
     }
    },
@@ -797,6 +825,12 @@
       "L1": 0.8628378378378379,
       "L2": 0.7214864864864865,
       "L3": 0.40054054054054056
+     },
+     "lengths": {
+      "1": 0.78,
+      "3": 0.7533333333333333,
+      "5": 0.7145,
+      "10": 0.60175
      },
      "after a wrong cart": 0.06030064912880082,
      "cells": {
@@ -940,9 +974,10 @@
      },
      "mistakes": {
       "correct": 14688,
-      "shortened": 772,
-      "other mistake": 6663,
-      "wrong brand": 32,
+      "shortened": 606,
+      "other mistake": 6494,
+      "split differently": 332,
+      "wrong brand": 35,
       "written differently": 45
      }
     }
@@ -986,6 +1021,12 @@
       "L1": 0.8663513513513513,
       "L2": 0.5409459459459459,
       "L3": 0.39513513513513515
+     },
+     "lengths": {
+      "1": 0.7383333333333333,
+      "3": 0.6883333333333334,
+      "5": 0.6515,
+      "10": 0.5423333333333333
      },
      "after a wrong cart": 0.0634397823285121,
      "cells": {
@@ -1129,9 +1170,10 @@
      },
      "mistakes": {
       "correct": 13338,
-      "shortened": 984,
-      "other mistake": 7591,
-      "written differently": 245,
+      "shortened": 733,
+      "other mistake": 7513,
+      "written differently": 262,
+      "split differently": 312,
       "wrong brand": 42
      }
     }
@@ -1177,6 +1219,12 @@
       "L1": 0.9364864864864865,
       "L2": 0.9143243243243243,
       "L3": 0.6082432432432432
+     },
+     "lengths": {
+      "1": 0.9216666666666666,
+      "3": 0.89,
+      "5": 0.8471666666666666,
+      "10": 0.77975
      },
      "after a wrong cart": 0.06588388780169602,
      "cells": {
@@ -1320,8 +1368,9 @@
      },
      "mistakes": {
       "correct": 18197,
-      "other mistake": 3602,
-      "shortened": 396,
+      "other mistake": 3385,
+      "split differently": 544,
+      "shortened": 69,
       "wrong brand": 5
      }
     }
@@ -1365,6 +1414,12 @@
       "L1": 0.9377027027027027,
       "L2": 0.8608108108108108,
       "L3": 0.6193243243243243
+     },
+     "lengths": {
+      "1": 0.9016666666666666,
+      "3": 0.8855555555555555,
+      "5": 0.835,
+      "10": 0.76275
      },
      "after a wrong cart": 0.08207407407407408,
      "cells": {
@@ -1508,8 +1563,9 @@
      },
      "mistakes": {
       "correct": 17892,
-      "other mistake": 3934,
-      "shortened": 359,
+      "other mistake": 3655,
+      "split differently": 569,
+      "shortened": 69,
       "wrong brand": 15
      }
     }
@@ -1553,6 +1609,12 @@
       "L1": 0.9409459459459459,
       "L2": 0.8997297297297298,
       "L3": 0.7213513513513513
+     },
+     "lengths": {
+      "1": 0.9483333333333334,
+      "3": 0.9144444444444444,
+      "5": 0.88,
+      "10": 0.8181666666666667
      },
      "after a wrong cart": 0.08466453674121406,
      "cells": {
@@ -1696,8 +1758,9 @@
      },
      "mistakes": {
       "correct": 18959,
-      "other mistake": 2697,
-      "shortened": 539,
+      "other mistake": 2301,
+      "split differently": 765,
+      "shortened": 170,
       "wrong brand": 4,
       "written differently": 1
      }
@@ -1744,6 +1807,12 @@
       "L1": 0.9478378378378378,
       "L2": 0.9413513513513514,
       "L3": 0.7113513513513513
+     },
+     "lengths": {
+      "1": 0.9516666666666667,
+      "3": 0.9219444444444445,
+      "5": 0.8838333333333334,
+      "10": 0.8375833333333333
      },
      "after a wrong cart": 0.073745002221235,
      "cells": {
@@ -1887,8 +1956,9 @@
      },
      "mistakes": {
       "correct": 19244,
-      "other mistake": 2709,
-      "shortened": 226,
+      "other mistake": 2290,
+      "split differently": 555,
+      "shortened": 90,
       "wrong brand": 21
      }
     }
@@ -1932,6 +2002,12 @@
       "L1": 0.9567567567567568,
       "L2": 0.9371621621621622,
       "L3": 0.7581081081081081
+     },
+     "lengths": {
+      "1": 0.9433333333333334,
+      "3": 0.94,
+      "5": 0.901,
+      "10": 0.85575
      },
      "after a wrong cart": 0.08638211382113821,
      "cells": {
@@ -2075,9 +2151,11 @@
      },
      "mistakes": {
       "correct": 19625,
-      "other mistake": 2281,
-      "shortened": 268,
-      "wrong brand": 26
+      "other mistake": 1874,
+      "split differently": 575,
+      "shortened": 95,
+      "wrong brand": 30,
+      "written differently": 1
      }
     }
    },
@@ -2120,6 +2198,12 @@
       "L1": 0.9444594594594594,
       "L2": 0.95,
       "L3": 0.7998648648648649
+     },
+     "lengths": {
+      "1": 0.96,
+      "3": 0.9402777777777778,
+      "5": 0.903,
+      "10": 0.8799166666666667
      },
      "after a wrong cart": 0.09757505773672055,
      "cells": {
@@ -2263,9 +2347,11 @@
      },
      "mistakes": {
       "correct": 19938,
-      "shortened": 584,
-      "other mistake": 1651,
-      "wrong brand": 27
+      "shortened": 205,
+      "other mistake": 1422,
+      "split differently": 603,
+      "wrong brand": 27,
+      "written differently": 5
      }
     }
    }
@@ -2310,6 +2396,12 @@
       "L1": 0.7386486486486487,
       "L2": 0.5971621621621621,
       "L3": 0.24527027027027026
+     },
+     "lengths": {
+      "1": 0.685,
+      "3": 0.6355555555555555,
+      "5": 0.577,
+      "10": 0.46158333333333335
      },
      "after a wrong cart": 0.053125,
      "cells": {
@@ -2453,9 +2545,10 @@
      },
      "mistakes": {
       "correct": 11700,
-      "other mistake": 10005,
-      "shortened": 423,
-      "written differently": 62,
+      "other mistake": 9955,
+      "shortened": 283,
+      "split differently": 182,
+      "written differently": 70,
       "wrong brand": 10
      }
     }
@@ -2499,6 +2592,12 @@
       "L1": 0.8341891891891892,
       "L2": 0.6810810810810811,
       "L3": 0.315
+     },
+     "lengths": {
+      "1": 0.7683333333333333,
+      "3": 0.7244444444444444,
+      "5": 0.6668333333333333,
+      "10": 0.5395
      },
      "after a wrong cart": 0.054671382257589156,
      "cells": {
@@ -2642,9 +2741,10 @@
      },
      "mistakes": {
       "correct": 13544,
-      "other mistake": 8167,
-      "shortened": 375,
-      "written differently": 106,
+      "other mistake": 8105,
+      "shortened": 277,
+      "written differently": 110,
+      "split differently": 156,
       "wrong brand": 8
      }
     }
@@ -2688,6 +2788,12 @@
       "L1": 0.8671621621621621,
       "L2": 0.7743243243243243,
       "L3": 0.37783783783783786
+     },
+     "lengths": {
+      "1": 0.8316666666666667,
+      "3": 0.7847222222222222,
+      "5": 0.7235,
+      "10": 0.6065
      },
      "after a wrong cart": 0.05975177304964539,
      "cells": {
@@ -2831,9 +2937,10 @@
      },
      "mistakes": {
       "correct": 14943,
-      "shortened": 511,
-      "written differently": 105,
-      "other mistake": 6634,
+      "shortened": 421,
+      "written differently": 111,
+      "other mistake": 6542,
+      "split differently": 176,
       "wrong brand": 7
      }
     }
@@ -2879,6 +2986,12 @@
       "L1": 0.8497297297297297,
       "L2": 0.7744594594594595,
       "L3": 0.48486486486486485
+     },
+     "lengths": {
+      "1": 0.8216666666666667,
+      "3": 0.7733333333333333,
+      "5": 0.7341666666666666,
+      "10": 0.6604166666666667
      },
      "after a wrong cart": 0.06719443908090365,
      "cells": {
@@ -3022,9 +3135,10 @@
      },
      "mistakes": {
       "correct": 15607,
-      "other mistake": 6081,
+      "other mistake": 5975,
       "written differently": 6,
-      "shortened": 503,
+      "split differently": 510,
+      "shortened": 99,
       "wrong brand": 3
      }
     }
@@ -3068,6 +3182,12 @@
       "L1": 0.880945945945946,
       "L2": 0.8275675675675676,
       "L3": 0.5777027027027027
+     },
+     "lengths": {
+      "1": 0.9183333333333333,
+      "3": 0.8702777777777778,
+      "5": 0.8093333333333333,
+      "10": 0.6981666666666667
      },
      "after a wrong cart": 0.0707120137019819,
      "cells": {
@@ -3211,9 +3331,10 @@
      },
      "mistakes": {
       "correct": 16918,
-      "other mistake": 4849,
-      "shortened": 411,
-      "written differently": 20,
+      "other mistake": 4682,
+      "split differently": 522,
+      "shortened": 55,
+      "written differently": 21,
       "wrong brand": 2
      }
     }
@@ -3257,6 +3378,12 @@
       "L1": 0.7195945945945946,
       "L2": 0.7354054054054054,
       "L3": 0.48067567567567565
+     },
+     "lengths": {
+      "1": 0.91,
+      "3": 0.8272222222222222,
+      "5": 0.7241666666666666,
+      "10": 0.5379166666666667
      },
      "after a wrong cart": 0.07079207920792079,
      "cells": {
@@ -3400,9 +3527,10 @@
      },
      "mistakes": {
       "correct": 14324,
-      "other mistake": 7279,
-      "written differently": 84,
-      "shortened": 506,
+      "other mistake": 7177,
+      "written differently": 85,
+      "split differently": 512,
+      "shortened": 95,
       "wrong brand": 7
      }
     }
@@ -3448,6 +3576,12 @@
       "L1": 0.9787837837837838,
       "L2": 0.9668918918918918,
       "L3": 0.7628378378378379
+     },
+     "lengths": {
+      "1": 0.96,
+      "3": 0.9336111111111111,
+      "5": 0.9115,
+      "10": 0.8864166666666666
      },
      "after a wrong cart": 0.07185990338164251,
      "cells": {
@@ -3591,10 +3725,11 @@
      },
      "mistakes": {
       "correct": 20043,
-      "other mistake": 1970,
-      "shortened": 173,
+      "other mistake": 1433,
+      "split differently": 698,
       "written differently": 10,
-      "wrong brand": 4
+      "wrong brand": 4,
+      "shortened": 12
      }
     }
    },
@@ -3637,6 +3772,12 @@
       "L1": 0.99,
       "L2": 0.9797297297297297,
       "L3": 0.7874324324324324
+     },
+     "lengths": {
+      "1": 0.96,
+      "3": 0.9413888888888889,
+      "5": 0.9338333333333333,
+      "10": 0.9029166666666667
      },
      "after a wrong cart": 0.08188405797101449,
      "cells": {
@@ -3780,8 +3921,9 @@
      },
      "mistakes": {
       "correct": 20403,
-      "other mistake": 1656,
-      "shortened": 136,
+      "split differently": 780,
+      "other mistake": 1005,
+      "shortened": 7,
       "written differently": 5
      }
     }
@@ -3825,6 +3967,12 @@
       "L1": 0.9786486486486486,
       "L2": 0.9640540540540541,
       "L3": 0.7752702702702703
+     },
+     "lengths": {
+      "1": 0.9616666666666667,
+      "3": 0.9397222222222222,
+      "5": 0.9191666666666667,
+      "10": 0.8865
      },
      "after a wrong cart": 0.08057464084946908,
      "cells": {
@@ -3968,9 +4116,10 @@
      },
      "mistakes": {
       "correct": 20113,
-      "shortened": 284,
-      "other mistake": 1791,
+      "split differently": 643,
+      "other mistake": 1396,
       "written differently": 11,
+      "shortened": 36,
       "wrong brand": 1
      }
     }
@@ -4018,6 +4167,12 @@
       "L1": 0.9263513513513514,
       "L2": 0.912027027027027,
       "L3": 0.6485135135135135
+     },
+     "lengths": {
+      "1": 0.8977777777777778,
+      "3": 0.8687962962962964,
+      "5": 0.8635555555555555,
+      "10": 0.7962777777777778
      },
      "after a wrong cart": 0.07519664205042399,
      "cells": {
@@ -4161,10 +4316,11 @@
      },
      "mistakes": {
       "correct": 18403.0,
-      "shortened": 1688.0,
-      "written differently": 231.33333333333334,
-      "wrong brand": 1383.3333333333333,
-      "other mistake": 494.3333333333333
+      "shortened": 1066.0,
+      "written differently": 247.66666666666666,
+      "split differently": 630.6666666666666,
+      "wrong brand": 1402.0,
+      "other mistake": 450.6666666666667
      }
     }
    },
@@ -4207,6 +4363,12 @@
       "L1": 0.9257657657657657,
       "L2": 0.9220270270270271,
       "L3": 0.6486486486486487
+     },
+     "lengths": {
+      "1": 0.8866666666666667,
+      "3": 0.8750925925925926,
+      "5": 0.8633333333333333,
+      "10": 0.8009444444444446
      },
      "after a wrong cart": 0.07974428233416993,
      "cells": {
@@ -4350,10 +4512,11 @@
      },
      "mistakes": {
       "correct": 18473.666666666668,
-      "shortened": 1590.3333333333333,
-      "other mistake": 599.3333333333334,
-      "written differently": 196.33333333333334,
-      "wrong brand": 1340.3333333333333
+      "shortened": 873.6666666666666,
+      "other mistake": 566.0,
+      "written differently": 202.0,
+      "split differently": 725.0,
+      "wrong brand": 1359.6666666666667
      }
     }
    },
@@ -4396,6 +4559,12 @@
       "L1": 0.9257207207207206,
       "L2": 0.9237387387387388,
       "L3": 0.5833783783783784
+     },
+     "lengths": {
+      "1": 0.883888888888889,
+      "3": 0.8562037037037037,
+      "5": 0.8508888888888889,
+      "10": 0.77375
      },
      "after a wrong cart": 0.07203810845385623,
      "cells": {
@@ -4539,10 +4708,11 @@
      },
      "mistakes": {
       "correct": 18003.0,
-      "shortened": 1442.3333333333333,
-      "other mistake": 463.3333333333333,
-      "written differently": 291.6666666666667,
-      "wrong brand": 1999.6666666666667
+      "shortened": 855.0,
+      "other mistake": 417.0,
+      "written differently": 299.0,
+      "wrong brand": 2025.3333333333333,
+      "split differently": 600.6666666666666
      }
     }
    }
@@ -4587,6 +4757,12 @@
       "L1": 0.9542342342342343,
       "L2": 0.9483783783783784,
       "L3": 0.677027027027027
+     },
+     "lengths": {
+      "1": 0.9216666666666667,
+      "3": 0.8967592592592593,
+      "5": 0.8910555555555556,
+      "10": 0.8301388888888889
      },
      "after a wrong cart": 0.07218331608558404,
      "cells": {
@@ -4730,10 +4906,11 @@
      },
      "mistakes": {
       "correct": 19089.333333333332,
-      "other mistake": 460.6666666666667,
-      "written differently": 250.33333333333334,
-      "shortened": 1279.6666666666667,
-      "wrong brand": 1120.0
+      "other mistake": 397.0,
+      "written differently": 283.6666666666667,
+      "shortened": 591.3333333333334,
+      "split differently": 705.3333333333334,
+      "wrong brand": 1133.3333333333333
      }
     }
    },
@@ -4776,6 +4953,12 @@
       "L1": 0.9565765765765765,
       "L2": 0.95009009009009,
       "L3": 0.7001351351351351
+     },
+     "lengths": {
+      "1": 0.9116666666666666,
+      "3": 0.9031481481481481,
+      "5": 0.8999444444444444,
+      "10": 0.8410277777777777
      },
      "after a wrong cart": 0.07451336810285906,
      "cells": {
@@ -4919,10 +5102,11 @@
      },
      "mistakes": {
       "correct": 19290.333333333332,
-      "shortened": 1211.6666666666667,
-      "written differently": 214.0,
-      "wrong brand": 1061.6666666666667,
-      "other mistake": 422.3333333333333
+      "shortened": 527.6666666666666,
+      "written differently": 242.33333333333334,
+      "wrong brand": 1077.0,
+      "split differently": 700.6666666666666,
+      "other mistake": 362.0
      }
     }
    },
@@ -4965,6 +5149,12 @@
       "L1": 0.9357207207207207,
       "L2": 0.9269369369369369,
       "L3": 0.6140990990990991
+     },
+     "lengths": {
+      "1": 0.8933333333333332,
+      "3": 0.8718518518518518,
+      "5": 0.8613333333333334,
+      "10": 0.7904444444444444
      },
      "after a wrong cart": 0.07068072611070404,
      "cells": {
@@ -5108,10 +5298,11 @@
      },
      "mistakes": {
       "correct": 18328.0,
-      "shortened": 1496.3333333333333,
-      "other mistake": 415.3333333333333,
-      "written differently": 243.0,
-      "wrong brand": 1717.3333333333333
+      "shortened": 827.0,
+      "other mistake": 346.6666666666667,
+      "written differently": 276.6666666666667,
+      "wrong brand": 1742.0,
+      "split differently": 679.6666666666666
      }
     }
    }
@@ -5156,6 +5347,12 @@
       "L1": 0.9403153153153152,
       "L2": 0.9297747747747748,
       "L3": 0.6895045045045046
+     },
+     "lengths": {
+      "1": 0.9011111111111111,
+      "3": 0.8850925925925925,
+      "5": 0.8786666666666667,
+      "10": 0.8285
      },
      "after a wrong cart": 0.07145796832261776,
      "cells": {
@@ -5299,10 +5496,11 @@
      },
      "mistakes": {
       "correct": 18941.0,
-      "shortened": 1244.3333333333333,
-      "other mistake": 480.0,
-      "written differently": 298.3333333333333,
-      "wrong brand": 1236.3333333333333
+      "shortened": 638.3333333333334,
+      "other mistake": 396.0,
+      "written differently": 304.6666666666667,
+      "wrong brand": 1250.3333333333333,
+      "split differently": 669.6666666666666
      }
     }
    },
@@ -5345,6 +5543,12 @@
       "L1": 0.9669369369369369,
       "L2": 0.9557207207207208,
       "L3": 0.7278378378378378
+     },
+     "lengths": {
+      "1": 0.9233333333333333,
+      "3": 0.912962962962963,
+      "5": 0.9041666666666667,
+      "10": 0.8623333333333333
      },
      "after a wrong cart": 0.07359754256909816,
      "cells": {
@@ -5488,10 +5692,11 @@
      },
      "mistakes": {
       "correct": 19613.666666666668,
-      "other mistake": 407.0,
-      "written differently": 232.33333333333334,
-      "shortened": 1062.3333333333333,
-      "wrong brand": 884.6666666666666
+      "other mistake": 330.3333333333333,
+      "written differently": 242.66666666666666,
+      "shortened": 303.6666666666667,
+      "split differently": 813.3333333333334,
+      "wrong brand": 896.3333333333334
      }
     }
    },
@@ -5534,6 +5739,12 @@
       "L1": 0.9500000000000001,
       "L2": 0.9467117117117118,
       "L3": 0.7074774774774775
+     },
+     "lengths": {
+      "1": 0.9172222222222223,
+      "3": 0.8969444444444444,
+      "5": 0.8922777777777777,
+      "10": 0.8448333333333333
      },
      "after a wrong cart": 0.07504247865462929,
      "cells": {
@@ -5677,10 +5888,11 @@
      },
      "mistakes": {
       "correct": 19271.0,
-      "shortened": 1326.0,
-      "other mistake": 328.0,
-      "written differently": 258.0,
-      "wrong brand": 1017.0
+      "shortened": 503.0,
+      "other mistake": 254.33333333333334,
+      "written differently": 271.3333333333333,
+      "split differently": 871.3333333333334,
+      "wrong brand": 1029.0
      }
     }
    }
@@ -5725,6 +5937,12 @@
       "L1": 0.9586486486486487,
       "L2": 0.9540990990990991,
       "L3": 0.7780180180180181
+     },
+     "lengths": {
+      "1": 0.9422222222222222,
+      "3": 0.9215740740740741,
+      "5": 0.9121111111111112,
+      "10": 0.8796666666666666
      },
      "after a wrong cart": 0.06857125059587323,
      "cells": {
@@ -5868,10 +6086,11 @@
      },
      "mistakes": {
       "correct": 19911.666666666668,
-      "shortened": 1378.3333333333333,
-      "written differently": 231.33333333333334,
-      "wrong brand": 451.0,
-      "other mistake": 227.66666666666666
+      "shortened": 554.3333333333334,
+      "written differently": 238.66666666666666,
+      "split differently": 858.3333333333334,
+      "wrong brand": 457.3333333333333,
+      "other mistake": 179.66666666666666
      }
     }
    },
@@ -5914,6 +6133,12 @@
       "L1": 0.9507207207207208,
       "L2": 0.9422522522522523,
       "L3": 0.6772072072072072
+     },
+     "lengths": {
+      "1": 0.9027777777777778,
+      "3": 0.8924074074074074,
+      "5": 0.8762222222222222,
+      "10": 0.8339722222222221
      },
      "after a wrong cart": 0.07397882364866874,
      "cells": {
@@ -6057,10 +6282,11 @@
      },
      "mistakes": {
       "correct": 19019.333333333332,
-      "shortened": 1350.6666666666667,
-      "other mistake": 341.3333333333333,
-      "written differently": 231.66666666666666,
-      "wrong brand": 1257.0
+      "shortened": 606.3333333333334,
+      "other mistake": 294.0,
+      "written differently": 237.33333333333334,
+      "split differently": 772.3333333333334,
+      "wrong brand": 1270.6666666666667
      }
     }
    },
@@ -6103,6 +6329,12 @@
       "L1": 0.9555405405405405,
       "L2": 0.9573873873873874,
       "L3": 0.6836486486486487
+     },
+     "lengths": {
+      "1": 0.9211111111111111,
+      "3": 0.896388888888889,
+      "5": 0.8854444444444445,
+      "10": 0.8435277777777778
      },
      "after a wrong cart": 0.07024393895569042,
      "cells": {
@@ -6246,10 +6478,11 @@
      },
      "mistakes": {
       "correct": 19214.666666666668,
-      "shortened": 1251.0,
-      "written differently": 241.33333333333334,
-      "other mistake": 214.0,
-      "wrong brand": 1279.0
+      "shortened": 495.0,
+      "written differently": 253.66666666666666,
+      "other mistake": 164.33333333333334,
+      "split differently": 780.3333333333334,
+      "wrong brand": 1292.0
      }
     }
    }
@@ -6294,6 +6527,12 @@
       "L1": 0.9272072072072072,
       "L2": 0.9252702702702703,
       "L3": 0.7418918918918919
+     },
+     "lengths": {
+      "1": 0.9255555555555555,
+      "3": 0.9023148148148148,
+      "5": 0.8875000000000001,
+      "10": 0.8391388888888889
      },
      "after a wrong cart": 0.07279079879434291,
      "cells": {
@@ -6437,10 +6676,11 @@
      },
      "mistakes": {
       "correct": 19198.333333333332,
-      "shortened": 1538.6666666666667,
-      "other mistake": 681.3333333333334,
-      "written differently": 232.33333333333334,
-      "wrong brand": 549.3333333333334
+      "shortened": 865.3333333333334,
+      "other mistake": 600.3333333333334,
+      "written differently": 263.6666666666667,
+      "split differently": 719.6666666666666,
+      "wrong brand": 552.6666666666666
      }
     }
    },
@@ -6483,6 +6723,12 @@
       "L1": 0.9375675675675677,
       "L2": 0.9322072072072073,
       "L3": 0.7307207207207207
+     },
+     "lengths": {
+      "1": 0.9177777777777778,
+      "3": 0.9016666666666667,
+      "5": 0.8905555555555557,
+      "10": 0.8419722222222222
      },
      "after a wrong cart": 0.07102716872019625,
      "cells": {
@@ -6626,10 +6872,11 @@
      },
      "mistakes": {
       "correct": 19243.666666666668,
-      "shortened": 1317.6666666666667,
-      "other mistake": 721.6666666666666,
-      "written differently": 284.0,
-      "wrong brand": 633.0
+      "shortened": 668.3333333333334,
+      "other mistake": 651.0,
+      "written differently": 300.0,
+      "split differently": 697.0,
+      "wrong brand": 640.0
      }
     }
    },
@@ -6672,6 +6919,12 @@
       "L1": 0.9491441441441442,
       "L2": 0.9422972972972973,
       "L3": 0.7604504504504505
+     },
+     "lengths": {
+      "1": 0.9344444444444445,
+      "3": 0.917962962962963,
+      "5": 0.9040555555555555,
+      "10": 0.8611944444444445
      },
      "after a wrong cart": 0.06990109168119965,
      "cells": {
@@ -6815,10 +7068,11 @@
      },
      "mistakes": {
       "correct": 19624.0,
-      "shortened": 1305.6666666666667,
-      "other mistake": 400.3333333333333,
-      "written differently": 242.66666666666666,
-      "wrong brand": 627.3333333333334
+      "shortened": 631.3333333333334,
+      "other mistake": 363.3333333333333,
+      "written differently": 273.0,
+      "split differently": 679.0,
+      "wrong brand": 629.3333333333334
      }
     }
    }
@@ -6863,6 +7117,12 @@
       "L1": 0.9678828828828828,
       "L2": 0.9552702702702702,
       "L3": 0.685045045045045
+     },
+     "lengths": {
+      "1": 0.9222222222222222,
+      "3": 0.8972222222222221,
+      "5": 0.8925555555555555,
+      "10": 0.8468333333333332
      },
      "after a wrong cart": 0.07334734789043017,
      "cells": {
@@ -7006,10 +7266,11 @@
      },
      "mistakes": {
       "correct": 19300.666666666668,
-      "written differently": 238.33333333333334,
-      "shortened": 892.3333333333334,
-      "wrong brand": 1365.3333333333333,
-      "other mistake": 403.3333333333333
+      "written differently": 260.6666666666667,
+      "shortened": 367.3333333333333,
+      "split differently": 591.0,
+      "wrong brand": 1389.6666666666667,
+      "other mistake": 290.6666666666667
      }
     }
    },
@@ -7052,6 +7313,12 @@
       "L1": 0.961036036036036,
       "L2": 0.9441441441441442,
       "L3": 0.7312162162162162
+     },
+     "lengths": {
+      "1": 0.9388888888888888,
+      "3": 0.9103703703703704,
+      "5": 0.9034444444444444,
+      "10": 0.854
      },
      "after a wrong cart": 0.07295755124356991,
      "cells": {
@@ -7195,10 +7462,11 @@
      },
      "mistakes": {
       "correct": 19509.333333333332,
-      "other mistake": 487.0,
-      "written differently": 255.0,
-      "shortened": 1097.0,
-      "wrong brand": 851.6666666666666
+      "other mistake": 408.0,
+      "written differently": 288.3333333333333,
+      "split differently": 701.3333333333334,
+      "wrong brand": 859.3333333333334,
+      "shortened": 433.6666666666667
      }
     }
    },
@@ -7241,6 +7509,12 @@
       "L1": 0.9456306306306307,
       "L2": 0.9417117117117116,
       "L3": 0.6952252252252252
+     },
+     "lengths": {
+      "1": 0.9216666666666665,
+      "3": 0.8941666666666667,
+      "5": 0.8848888888888888,
+      "10": 0.8358055555555556
      },
      "after a wrong cart": 0.07290561183847843,
      "cells": {
@@ -7384,10 +7658,11 @@
      },
      "mistakes": {
       "correct": 19111.0,
-      "shortened": 1259.6666666666667,
-      "written differently": 221.0,
-      "wrong brand": 1142.3333333333333,
-      "other mistake": 466.0
+      "shortened": 668.0,
+      "written differently": 225.0,
+      "split differently": 687.3333333333334,
+      "wrong brand": 1163.0,
+      "other mistake": 345.6666666666667
      }
     }
    }
@@ -7436,6 +7711,12 @@
         "L1": 0.9162162162162162,
         "L2": 0.8977027027027027,
         "L3": 0.6844594594594594
+       },
+       "lengths": {
+        "1": 0.9083333333333333,
+        "3": 0.8688888888888889,
+        "5": 0.8653333333333333,
+        "10": 0.8019166666666667
        },
        "after a wrong cart": 0.07882960413080894,
        "cells": {
@@ -7579,10 +7860,11 @@
        },
        "mistakes": {
         "correct": 18488,
-        "shortened": 1936,
-        "written differently": 259,
-        "wrong brand": 980,
-        "other mistake": 537
+        "shortened": 1229,
+        "written differently": 285,
+        "split differently": 730,
+        "wrong brand": 995,
+        "other mistake": 473
        }
       }
      },
@@ -7625,6 +7907,12 @@
         "L1": 0.9091891891891892,
         "L2": 0.9128378378378378,
         "L3": 0.6378378378378379
+       },
+       "lengths": {
+        "1": 0.8733333333333333,
+        "3": 0.8625,
+        "5": 0.8513333333333334,
+        "10": 0.7888333333333334
        },
        "after a wrong cart": 0.07876275510204081,
        "cells": {
@@ -7768,10 +8056,11 @@
        },
        "mistakes": {
         "correct": 18203,
-        "shortened": 1744,
-        "other mistake": 808,
-        "written differently": 205,
-        "wrong brand": 1240
+        "shortened": 946,
+        "other mistake": 775,
+        "written differently": 215,
+        "split differently": 801,
+        "wrong brand": 1260
        }
       }
      },
@@ -7814,6 +8103,12 @@
         "L1": 0.9135135135135135,
         "L2": 0.912027027027027,
         "L3": 0.5408108108108108
+       },
+       "lengths": {
+        "1": 0.8666666666666667,
+        "3": 0.8355555555555556,
+        "5": 0.8286666666666667,
+        "10": 0.7509166666666667
        },
        "after a wrong cart": 0.07210884353741497,
        "cells": {
@@ -7957,10 +8252,11 @@
        },
        "mistakes": {
         "correct": 17511,
-        "shortened": 1372,
-        "other mistake": 651,
-        "written differently": 301,
-        "wrong brand": 2365
+        "shortened": 802,
+        "other mistake": 594,
+        "written differently": 307,
+        "wrong brand": 2399,
+        "split differently": 587
        }
       }
      }
@@ -8005,6 +8301,12 @@
         "L1": 0.9478378378378378,
         "L2": 0.9347297297297297,
         "L3": 0.7374324324324324
+       },
+       "lengths": {
+        "1": 0.9333333333333333,
+        "3": 0.9080555555555555,
+        "5": 0.9015,
+        "10": 0.8458333333333333
        },
        "after a wrong cart": 0.06975676916016521,
        "cells": {
@@ -8148,10 +8450,11 @@
        },
        "mistakes": {
         "correct": 19388,
-        "other mistake": 283,
-        "written differently": 300,
-        "shortened": 1545,
-        "wrong brand": 684
+        "other mistake": 228,
+        "written differently": 320,
+        "shortened": 859,
+        "split differently": 720,
+        "wrong brand": 685
        }
       }
      },
@@ -8194,6 +8497,12 @@
         "L1": 0.9539189189189189,
         "L2": 0.9454054054054054,
         "L3": 0.6744594594594595
+       },
+       "lengths": {
+        "1": 0.9166666666666666,
+        "3": 0.8991666666666667,
+        "5": 0.8946666666666667,
+        "10": 0.82425
        },
        "after a wrong cart": 0.06691297208538588,
        "cells": {
@@ -8337,10 +8646,11 @@
        },
        "mistakes": {
         "correct": 19046,
-        "shortened": 1316,
-        "written differently": 198,
-        "wrong brand": 1307,
-        "other mistake": 333
+        "shortened": 592,
+        "written differently": 227,
+        "wrong brand": 1323,
+        "split differently": 721,
+        "other mistake": 291
        }
       }
      },
@@ -8383,6 +8693,12 @@
         "L1": 0.9231081081081081,
         "L2": 0.9195945945945946,
         "L3": 0.5597297297297297
+       },
+       "lengths": {
+        "1": 0.8733333333333333,
+        "3": 0.8561111111111112,
+        "5": 0.834,
+        "10": 0.764
        },
        "after a wrong cart": 0.07017543859649122,
        "cells": {
@@ -8526,10 +8842,11 @@
        },
        "mistakes": {
         "correct": 17778,
-        "shortened": 1547,
-        "other mistake": 570,
-        "written differently": 255,
-        "wrong brand": 2050
+        "shortened": 878,
+        "other mistake": 498,
+        "written differently": 295,
+        "wrong brand": 2078,
+        "split differently": 673
        }
       }
      }
@@ -8574,6 +8891,12 @@
         "L1": 0.927027027027027,
         "L2": 0.9164864864864865,
         "L3": 0.6795945945945946
+       },
+       "lengths": {
+        "1": 0.8916666666666667,
+        "3": 0.8786111111111111,
+        "5": 0.8685,
+        "10": 0.8135
        },
        "after a wrong cart": 0.07241129616220131,
        "cells": {
@@ -8717,10 +9040,11 @@
        },
        "mistakes": {
         "correct": 18671,
-        "shortened": 1252,
-        "other mistake": 494,
+        "shortened": 726,
+        "other mistake": 417,
         "written differently": 375,
-        "wrong brand": 1408
+        "wrong brand": 1419,
+        "split differently": 592
        }
       }
      },
@@ -8763,6 +9087,12 @@
         "L1": 0.9666216216216216,
         "L2": 0.9595945945945946,
         "L3": 0.7351351351351352
+       },
+       "lengths": {
+        "1": 0.935,
+        "3": 0.9175,
+        "5": 0.907,
+        "10": 0.8656666666666667
        },
        "after a wrong cart": 0.07025641025641026,
        "cells": {
@@ -8906,10 +9236,11 @@
        },
        "mistakes": {
         "correct": 19694,
-        "other mistake": 431,
-        "written differently": 223,
-        "shortened": 1036,
-        "wrong brand": 816
+        "other mistake": 365,
+        "written differently": 229,
+        "shortened": 238,
+        "split differently": 843,
+        "wrong brand": 831
        }
       }
      },
@@ -8952,6 +9283,12 @@
         "L1": 0.9525675675675676,
         "L2": 0.9524324324324325,
         "L3": 0.7021621621621622
+       },
+       "lengths": {
+        "1": 0.915,
+        "3": 0.8980555555555556,
+        "5": 0.8923333333333333,
+        "10": 0.8464166666666667
        },
        "after a wrong cart": 0.07890070921985816,
        "cells": {
@@ -9095,10 +9432,11 @@
        },
        "mistakes": {
         "correct": 19293,
-        "shortened": 1165,
-        "other mistake": 343,
-        "written differently": 285,
-        "wrong brand": 1114
+        "shortened": 388,
+        "other mistake": 275,
+        "written differently": 291,
+        "split differently": 830,
+        "wrong brand": 1123
        }
       }
      }
@@ -9143,6 +9481,12 @@
         "L1": 0.9625675675675676,
         "L2": 0.9595945945945946,
         "L3": 0.7674324324324324
+       },
+       "lengths": {
+        "1": 0.9483333333333334,
+        "3": 0.9158333333333334,
+        "5": 0.91,
+        "10": 0.8814166666666666
        },
        "after a wrong cart": 0.07119021134593993,
        "cells": {
@@ -9286,10 +9630,11 @@
        },
        "mistakes": {
         "correct": 19903,
-        "shortened": 1338,
-        "written differently": 275,
-        "wrong brand": 500,
-        "other mistake": 184
+        "shortened": 494,
+        "written differently": 290,
+        "split differently": 869,
+        "wrong brand": 504,
+        "other mistake": 140
        }
       }
      },
@@ -9332,6 +9677,12 @@
         "L1": 0.9514864864864865,
         "L2": 0.9472972972972973,
         "L3": 0.6978378378378378
+       },
+       "lengths": {
+        "1": 0.9116666666666666,
+        "3": 0.9027777777777778,
+        "5": 0.8893333333333333,
+        "10": 0.8401666666666666
        },
        "after a wrong cart": 0.07633587786259542,
        "cells": {
@@ -9475,10 +9826,11 @@
        },
        "mistakes": {
         "correct": 19215,
-        "shortened": 1273,
-        "other mistake": 382,
-        "written differently": 238,
-        "wrong brand": 1092
+        "shortened": 509,
+        "other mistake": 329,
+        "written differently": 247,
+        "split differently": 792,
+        "wrong brand": 1108
        }
       }
      },
@@ -9521,6 +9873,12 @@
         "L1": 0.9443243243243243,
         "L2": 0.9456756756756757,
         "L3": 0.6693243243243243
+       },
+       "lengths": {
+        "1": 0.9133333333333333,
+        "3": 0.8908333333333334,
+        "5": 0.8731666666666666,
+        "10": 0.82875
        },
        "after a wrong cart": 0.0738569753810082,
        "cells": {
@@ -9664,10 +10022,11 @@
        },
        "mistakes": {
         "correct": 18939,
-        "shortened": 1407,
-        "written differently": 281,
-        "other mistake": 210,
-        "wrong brand": 1363
+        "shortened": 638,
+        "written differently": 304,
+        "other mistake": 163,
+        "split differently": 784,
+        "wrong brand": 1372
        }
       }
      }
@@ -9712,6 +10071,12 @@
         "L1": 0.932027027027027,
         "L2": 0.93,
         "L3": 0.707027027027027
+       },
+       "lengths": {
+        "1": 0.9133333333333333,
+        "3": 0.8927777777777778,
+        "5": 0.8768333333333334,
+        "10": 0.8323333333333334
        },
        "after a wrong cart": 0.07729468599033816,
        "cells": {
@@ -9855,9 +10220,10 @@
        },
        "mistakes": {
         "correct": 19011,
-        "shortened": 1501,
-        "other mistake": 697,
-        "written differently": 301,
+        "shortened": 737,
+        "other mistake": 651,
+        "written differently": 328,
+        "split differently": 783,
         "wrong brand": 690
        }
       }
@@ -9901,6 +10267,12 @@
         "L1": 0.9208108108108108,
         "L2": 0.9137837837837838,
         "L3": 0.7255405405405405
+       },
+       "lengths": {
+        "1": 0.91,
+        "3": 0.8911111111111111,
+        "5": 0.885,
+        "10": 0.8234166666666667
        },
        "after a wrong cart": 0.06772277227722773,
        "cells": {
@@ -10044,9 +10416,10 @@
        },
        "mistakes": {
         "correct": 18945,
-        "shortened": 1613,
-        "other mistake": 742,
-        "written differently": 377,
+        "shortened": 849,
+        "other mistake": 677,
+        "written differently": 405,
+        "split differently": 801,
         "wrong brand": 523
        }
       }
@@ -10090,6 +10463,12 @@
         "L1": 0.9355405405405406,
         "L2": 0.9340540540540541,
         "L3": 0.7721621621621622
+       },
+       "lengths": {
+        "1": 0.9383333333333334,
+        "3": 0.9141666666666667,
+        "5": 0.903,
+        "10": 0.8564166666666667
        },
        "after a wrong cart": 0.06523855890944498,
        "cells": {
@@ -10233,9 +10612,10 @@
        },
        "mistakes": {
         "correct": 19549,
-        "shortened": 1560,
-        "other mistake": 389,
-        "written differently": 267,
+        "shortened": 795,
+        "other mistake": 354,
+        "written differently": 286,
+        "split differently": 781,
         "wrong brand": 435
        }
       }
@@ -10281,6 +10661,12 @@
         "L1": 0.9663513513513513,
         "L2": 0.9616216216216216,
         "L3": 0.8175675675675675
+       },
+       "lengths": {
+        "1": 0.9516666666666667,
+        "3": 0.9316666666666666,
+        "5": 0.9313333333333333,
+        "10": 0.9003333333333333
        },
        "after a wrong cart": 0.07250341997264022,
        "cells": {
@@ -10424,10 +10810,11 @@
        },
        "mistakes": {
         "correct": 20317,
-        "written differently": 253,
-        "shortened": 977,
+        "written differently": 255,
+        "shortened": 461,
+        "split differently": 593,
         "wrong brand": 451,
-        "other mistake": 202
+        "other mistake": 123
        }
       }
      },
@@ -10470,6 +10857,12 @@
         "L1": 0.9616216216216216,
         "L2": 0.9504054054054054,
         "L3": 0.7775675675675676
+       },
+       "lengths": {
+        "1": 0.9483333333333334,
+        "3": 0.9252777777777778,
+        "5": 0.9161666666666667,
+        "10": 0.8755
        },
        "after a wrong cart": 0.0719910011248594,
        "cells": {
@@ -10613,10 +11006,11 @@
        },
        "mistakes": {
         "correct": 19903,
-        "other mistake": 394,
-        "written differently": 303,
-        "shortened": 1218,
-        "wrong brand": 382
+        "other mistake": 328,
+        "written differently": 326,
+        "split differently": 850,
+        "wrong brand": 388,
+        "shortened": 405
        }
       }
      },
@@ -10659,6 +11053,12 @@
         "L1": 0.9574324324324325,
         "L2": 0.9489189189189189,
         "L3": 0.787027027027027
+       },
+       "lengths": {
+        "1": 0.9466666666666667,
+        "3": 0.9219444444444445,
+        "5": 0.9111666666666667,
+        "10": 0.8814166666666666
        },
        "after a wrong cart": 0.07417893544733861,
        "cells": {
@@ -10802,10 +11202,11 @@
        },
        "mistakes": {
         "correct": 19931,
-        "shortened": 1279,
-        "written differently": 233,
+        "shortened": 591,
+        "written differently": 236,
+        "split differently": 777,
         "wrong brand": 476,
-        "other mistake": 281
+        "other mistake": 189
        }
       }
      }
@@ -10852,6 +11253,12 @@
         "L1": 0.9293243243243243,
         "L2": 0.9178378378378378,
         "L3": 0.6058108108108108
+       },
+       "lengths": {
+        "1": 0.89,
+        "3": 0.8608333333333333,
+        "5": 0.859,
+        "10": 0.7804166666666666
        },
        "after a wrong cart": 0.07429655390452103,
        "cells": {
@@ -10995,10 +11402,11 @@
        },
        "mistakes": {
         "correct": 18152,
-        "shortened": 1511,
-        "written differently": 235,
-        "wrong brand": 1868,
-        "other mistake": 434
+        "shortened": 953,
+        "written differently": 242,
+        "split differently": 571,
+        "wrong brand": 1894,
+        "other mistake": 388
        }
       }
      },
@@ -11041,6 +11449,12 @@
         "L1": 0.9345945945945946,
         "L2": 0.9262162162162162,
         "L3": 0.6828378378378378
+       },
+       "lengths": {
+        "1": 0.9133333333333333,
+        "3": 0.8930555555555556,
+        "5": 0.8786666666666667,
+        "10": 0.8156666666666667
        },
        "after a wrong cart": 0.07806549885757806,
        "cells": {
@@ -11184,10 +11598,11 @@
        },
        "mistakes": {
         "correct": 18823,
-        "shortened": 1659,
-        "written differently": 194,
-        "wrong brand": 1017,
-        "other mistake": 507
+        "shortened": 889,
+        "written differently": 196,
+        "split differently": 790,
+        "wrong brand": 1032,
+        "other mistake": 470
        }
       }
      },
@@ -11230,6 +11645,12 @@
         "L1": 0.9325675675675675,
         "L2": 0.9331081081081081,
         "L3": 0.6237837837837837
+       },
+       "lengths": {
+        "1": 0.8983333333333333,
+        "3": 0.8702777777777778,
+        "5": 0.8646666666666667,
+        "10": 0.7968333333333333
        },
        "after a wrong cart": 0.07244414353419093,
        "cells": {
@@ -11373,10 +11794,11 @@
        },
        "mistakes": {
         "correct": 18422,
-        "shortened": 1567,
-        "written differently": 201,
-        "wrong brand": 1704,
-        "other mistake": 306
+        "shortened": 940,
+        "written differently": 204,
+        "split differently": 637,
+        "wrong brand": 1722,
+        "other mistake": 275
        }
       }
      }
@@ -11421,6 +11843,12 @@
         "L1": 0.9489189189189189,
         "L2": 0.9410810810810811,
         "L3": 0.6227027027027027
+       },
+       "lengths": {
+        "1": 0.9066666666666666,
+        "3": 0.8861111111111111,
+        "5": 0.8735,
+        "10": 0.8015833333333333
        },
        "after a wrong cart": 0.07145371348116861,
        "cells": {
@@ -11564,10 +11992,11 @@
        },
        "mistakes": {
         "correct": 18594,
-        "other mistake": 693,
-        "written differently": 226,
-        "shortened": 1251,
-        "wrong brand": 1436
+        "other mistake": 631,
+        "written differently": 274,
+        "shortened": 517,
+        "wrong brand": 1454,
+        "split differently": 730
        }
       }
      },
@@ -11610,6 +12039,12 @@
         "L1": 0.9505405405405405,
         "L2": 0.9483783783783784,
         "L3": 0.7116216216216216
+       },
+       "lengths": {
+        "1": 0.905,
+        "3": 0.9008333333333334,
+        "5": 0.9005,
+        "10": 0.8440833333333333
        },
        "after a wrong cart": 0.07845744680851063,
        "cells": {
@@ -11753,10 +12188,11 @@
        },
        "mistakes": {
         "correct": 19318,
-        "shortened": 1428,
-        "written differently": 197,
-        "wrong brand": 951,
-        "other mistake": 306
+        "shortened": 708,
+        "written differently": 238,
+        "wrong brand": 966,
+        "split differently": 713,
+        "other mistake": 257
        }
       }
      },
@@ -11799,6 +12235,12 @@
         "L1": 0.94,
         "L2": 0.9217567567567567,
         "L3": 0.6336486486486487
+       },
+       "lengths": {
+        "1": 0.895,
+        "3": 0.8747222222222222,
+        "5": 0.87,
+        "10": 0.7966666666666666
        },
        "after a wrong cart": 0.0702535983550377,
        "cells": {
@@ -11942,10 +12384,11 @@
        },
        "mistakes": {
         "correct": 18466,
-        "shortened": 1606,
-        "written differently": 197,
-        "other mistake": 271,
-        "wrong brand": 1660
+        "shortened": 872,
+        "written differently": 227,
+        "other mistake": 210,
+        "wrong brand": 1679,
+        "split differently": 746
        }
       }
      }
@@ -11990,6 +12433,12 @@
         "L1": 0.9544594594594594,
         "L2": 0.9512162162162162,
         "L3": 0.6478378378378379
+       },
+       "lengths": {
+        "1": 0.8883333333333333,
+        "3": 0.8791666666666667,
+        "5": 0.8768333333333334,
+        "10": 0.8280833333333333
        },
        "after a wrong cart": 0.07376104494813676,
        "cells": {
@@ -12133,10 +12582,11 @@
        },
        "mistakes": {
         "correct": 18896,
-        "shortened": 1089,
-        "other mistake": 499,
-        "written differently": 277,
-        "wrong brand": 1439
+        "shortened": 415,
+        "other mistake": 400,
+        "written differently": 292,
+        "split differently": 740,
+        "wrong brand": 1457
        }
       }
      },
@@ -12179,6 +12629,12 @@
         "L1": 0.9841891891891892,
         "L2": 0.9651351351351352,
         "L3": 0.7372972972972973
+       },
+       "lengths": {
+        "1": 0.9316666666666666,
+        "3": 0.9233333333333333,
+        "5": 0.9156666666666666,
+        "10": 0.8753333333333333
        },
        "after a wrong cart": 0.07628524046434494,
        "cells": {
@@ -12322,10 +12778,11 @@
        },
        "mistakes": {
         "correct": 19881,
-        "written differently": 257,
-        "other mistake": 415,
-        "shortened": 882,
-        "wrong brand": 765
+        "written differently": 276,
+        "other mistake": 349,
+        "shortened": 150,
+        "split differently": 768,
+        "wrong brand": 776
        }
       }
      },
@@ -12368,6 +12825,12 @@
         "L1": 0.9472972972972973,
         "L2": 0.9485135135135135,
         "L3": 0.7314864864864865
+       },
+       "lengths": {
+        "1": 0.9233333333333333,
+        "3": 0.8972222222222223,
+        "5": 0.9031666666666667,
+        "10": 0.85325
        },
        "after a wrong cart": 0.07429906542056075,
        "cells": {
@@ -12511,10 +12974,11 @@
        },
        "mistakes": {
         "correct": 19442,
-        "shortened": 1480,
-        "other mistake": 373,
-        "written differently": 263,
-        "wrong brand": 642
+        "shortened": 506,
+        "other mistake": 302,
+        "written differently": 283,
+        "split differently": 1019,
+        "wrong brand": 648
        }
       }
      }
@@ -12559,6 +13023,12 @@
         "L1": 0.9590540540540541,
         "L2": 0.9581081081081081,
         "L3": 0.7943243243243243
+       },
+       "lengths": {
+        "1": 0.9466666666666667,
+        "3": 0.9291666666666667,
+        "5": 0.9188333333333333,
+        "10": 0.8865833333333333
        },
        "after a wrong cart": 0.07129909365558912,
        "cells": {
@@ -12702,10 +13172,11 @@
        },
        "mistakes": {
         "correct": 20065,
-        "shortened": 1335,
-        "written differently": 219,
-        "wrong brand": 381,
-        "other mistake": 200
+        "shortened": 564,
+        "written differently": 220,
+        "split differently": 798,
+        "wrong brand": 387,
+        "other mistake": 166
        }
       }
      },
@@ -12748,6 +13219,12 @@
         "L1": 0.9543243243243243,
         "L2": 0.9527027027027027,
         "L3": 0.7085135135135135
+       },
+       "lengths": {
+        "1": 0.915,
+        "3": 0.9055555555555556,
+        "5": 0.8933333333333333,
+        "10": 0.8488333333333333
        },
        "after a wrong cart": 0.07203579418344519,
        "cells": {
@@ -12891,10 +13368,11 @@
        },
        "mistakes": {
         "correct": 19355,
-        "shortened": 1351,
-        "written differently": 222,
-        "wrong brand": 1010,
-        "other mistake": 262
+        "shortened": 570,
+        "written differently": 226,
+        "split differently": 799,
+        "wrong brand": 1018,
+        "other mistake": 232
        }
       }
      },
@@ -12937,6 +13415,12 @@
         "L1": 0.9624324324324325,
         "L2": 0.9652702702702702,
         "L3": 0.7364864864864865
+       },
+       "lengths": {
+        "1": 0.9333333333333333,
+        "3": 0.91,
+        "5": 0.9065,
+        "10": 0.87
        },
        "after a wrong cart": 0.07047325102880658,
        "cells": {
@@ -13080,10 +13564,11 @@
        },
        "mistakes": {
         "correct": 19715,
-        "shortened": 1285,
-        "written differently": 211,
-        "wrong brand": 828,
-        "other mistake": 161
+        "shortened": 469,
+        "written differently": 215,
+        "split differently": 836,
+        "wrong brand": 831,
+        "other mistake": 134
        }
       }
      }
@@ -13128,6 +13613,12 @@
         "L1": 0.9268918918918919,
         "L2": 0.9225675675675675,
         "L3": 0.7885135135135135
+       },
+       "lengths": {
+        "1": 0.945,
+        "3": 0.9127777777777778,
+        "5": 0.9036666666666666,
+        "10": 0.8538333333333333
        },
        "after a wrong cart": 0.0687984496124031,
        "cells": {
@@ -13271,9 +13762,10 @@
        },
        "mistakes": {
         "correct": 19521,
-        "shortened": 1701,
-        "written differently": 186,
-        "other mistake": 598,
+        "shortened": 1053,
+        "written differently": 223,
+        "split differently": 720,
+        "other mistake": 489,
         "wrong brand": 194
        }
       }
@@ -13317,6 +13809,12 @@
         "L1": 0.9474324324324325,
         "L2": 0.9443243243243243,
         "L3": 0.7335135135135135
+       },
+       "lengths": {
+        "1": 0.9216666666666666,
+        "3": 0.91,
+        "5": 0.8903333333333333,
+        "10": 0.8546666666666667
        },
        "after a wrong cart": 0.07354301572617947,
        "cells": {
@@ -13460,10 +13958,11 @@
        },
        "mistakes": {
         "correct": 19427,
-        "shortened": 1086,
-        "other mistake": 696,
-        "written differently": 202,
-        "wrong brand": 789
+        "shortened": 550,
+        "other mistake": 638,
+        "written differently": 205,
+        "split differently": 585,
+        "wrong brand": 795
        }
       }
      },
@@ -13506,6 +14005,12 @@
         "L1": 0.9517567567567567,
         "L2": 0.9425675675675675,
         "L3": 0.7728378378378379
+       },
+       "lengths": {
+        "1": 0.935,
+        "3": 0.9227777777777778,
+        "5": 0.9055,
+        "10": 0.8684166666666666
        },
        "after a wrong cart": 0.07422895974908521,
        "cells": {
@@ -13649,10 +14154,11 @@
        },
        "mistakes": {
         "correct": 19737,
-        "shortened": 1159,
-        "written differently": 214,
+        "shortened": 565,
+        "written differently": 262,
+        "split differently": 579,
         "wrong brand": 559,
-        "other mistake": 531
+        "other mistake": 498
        }
       }
      }
@@ -13697,6 +14203,12 @@
         "L1": 0.9641891891891892,
         "L2": 0.9445945945945946,
         "L3": 0.6544594594594595
+       },
+       "lengths": {
+        "1": 0.925,
+        "3": 0.8880555555555556,
+        "5": 0.8821666666666667,
+        "10": 0.8269166666666666
        },
        "after a wrong cart": 0.0771957463568334,
        "cells": {
@@ -13840,10 +14352,11 @@
        },
        "mistakes": {
         "correct": 18968,
-        "other mistake": 585,
-        "written differently": 219,
-        "shortened": 1010,
-        "wrong brand": 1418
+        "other mistake": 446,
+        "written differently": 282,
+        "split differently": 654,
+        "wrong brand": 1442,
+        "shortened": 408
        }
       }
      },
@@ -13886,6 +14399,12 @@
         "L1": 0.9604054054054054,
         "L2": 0.9363513513513514,
         "L3": 0.7224324324324324
+       },
+       "lengths": {
+        "1": 0.945,
+        "3": 0.9077777777777778,
+        "5": 0.9,
+        "10": 0.8455833333333334
        },
        "after a wrong cart": 0.07272727272727272,
        "cells": {
@@ -14029,10 +14548,11 @@
        },
        "mistakes": {
         "correct": 19382,
-        "written differently": 203,
-        "shortened": 1275,
+        "written differently": 274,
+        "shortened": 511,
+        "split differently": 746,
         "wrong brand": 853,
-        "other mistake": 487
+        "other mistake": 434
        }
       }
      },
@@ -14075,6 +14595,12 @@
         "L1": 0.9114864864864864,
         "L2": 0.9144594594594595,
         "L3": 0.6691891891891892
+       },
+       "lengths": {
+        "1": 0.8966666666666666,
+        "3": 0.8663888888888889,
+        "5": 0.87,
+        "10": 0.7989166666666667
        },
        "after a wrong cart": 0.07422540006809669,
        "cells": {
@@ -14218,10 +14744,11 @@
        },
        "mistakes": {
         "correct": 18464,
-        "shortened": 1704,
-        "other mistake": 672,
-        "written differently": 197,
-        "wrong brand": 1163
+        "shortened": 1105,
+        "other mistake": 578,
+        "written differently": 201,
+        "split differently": 671,
+        "wrong brand": 1181
        }
       }
      }
@@ -14268,6 +14795,12 @@
         "L1": 0.9335135135135135,
         "L2": 0.9205405405405406,
         "L3": 0.6552702702702703
+       },
+       "lengths": {
+        "1": 0.895,
+        "3": 0.8766666666666667,
+        "5": 0.8663333333333333,
+        "10": 0.8065
        },
        "after a wrong cart": 0.07246376811594203,
        "cells": {
@@ -14411,10 +14944,11 @@
        },
        "mistakes": {
         "correct": 18569,
-        "shortened": 1617,
-        "other mistake": 512,
-        "written differently": 200,
-        "wrong brand": 1302
+        "shortened": 1016,
+        "other mistake": 491,
+        "written differently": 216,
+        "split differently": 591,
+        "wrong brand": 1317
        }
       }
      },
@@ -14457,6 +14991,12 @@
         "L1": 0.9335135135135135,
         "L2": 0.927027027027027,
         "L3": 0.6252702702702703
+       },
+       "lengths": {
+        "1": 0.8733333333333333,
+        "3": 0.8697222222222222,
+        "5": 0.86,
+        "10": 0.7983333333333333
        },
        "after a wrong cart": 0.08240459304289091,
        "cells": {
@@ -14600,10 +15140,11 @@
        },
        "mistakes": {
         "correct": 18395,
-        "shortened": 1368,
-        "written differently": 190,
-        "wrong brand": 1764,
-        "other mistake": 483
+        "shortened": 786,
+        "written differently": 195,
+        "split differently": 584,
+        "wrong brand": 1787,
+        "other mistake": 453
        }
       }
      },
@@ -14646,6 +15187,12 @@
         "L1": 0.9310810810810811,
         "L2": 0.9260810810810811,
         "L3": 0.5855405405405405
+       },
+       "lengths": {
+        "1": 0.8866666666666667,
+        "3": 0.8627777777777778,
+        "5": 0.8593333333333333,
+        "10": 0.7735
        },
        "after a wrong cart": 0.07156133828996282,
        "cells": {
@@ -14789,10 +15336,11 @@
        },
        "mistakes": {
         "correct": 18076,
-        "shortened": 1388,
-        "written differently": 373,
-        "other mistake": 433,
-        "wrong brand": 1930
+        "shortened": 823,
+        "written differently": 386,
+        "other mistake": 382,
+        "wrong brand": 1955,
+        "split differently": 578
        }
       }
      }
@@ -14837,6 +15385,12 @@
         "L1": 0.965945945945946,
         "L2": 0.9693243243243244,
         "L3": 0.6709459459459459
+       },
+       "lengths": {
+        "1": 0.925,
+        "3": 0.8961111111111111,
+        "5": 0.8981666666666667,
+        "10": 0.843
        },
        "after a wrong cart": 0.07533946561541831,
        "cells": {
@@ -14980,10 +15534,11 @@
        },
        "mistakes": {
         "correct": 19286,
-        "written differently": 225,
-        "shortened": 1043,
-        "wrong brand": 1240,
-        "other mistake": 406
+        "written differently": 257,
+        "shortened": 398,
+        "wrong brand": 1261,
+        "other mistake": 332,
+        "split differently": 666
        }
       }
      },
@@ -15026,6 +15581,12 @@
         "L1": 0.9652702702702702,
         "L2": 0.9564864864864865,
         "L3": 0.7143243243243244
+       },
+       "lengths": {
+        "1": 0.9133333333333333,
+        "3": 0.9094444444444445,
+        "5": 0.9046666666666666,
+        "10": 0.85475
        },
        "after a wrong cart": 0.07816968541468065,
        "cells": {
@@ -15169,10 +15730,11 @@
        },
        "mistakes": {
         "correct": 19507,
-        "other mistake": 628,
-        "written differently": 247,
-        "shortened": 891,
-        "wrong brand": 927
+        "other mistake": 538,
+        "written differently": 262,
+        "shortened": 283,
+        "wrong brand": 942,
+        "split differently": 668
        }
       }
      },
@@ -15215,6 +15777,12 @@
         "L1": 0.9440540540540541,
         "L2": 0.9394594594594594,
         "L3": 0.648918918918919
+       },
+       "lengths": {
+        "1": 0.9116666666666666,
+        "3": 0.8847222222222222,
+        "5": 0.88,
+        "10": 0.8106666666666666
        },
        "after a wrong cart": 0.07161314138058324,
        "cells": {
@@ -15358,10 +15926,11 @@
        },
        "mistakes": {
         "correct": 18740,
-        "shortened": 1336,
-        "written differently": 277,
-        "wrong brand": 1442,
-        "other mistake": 405
+        "shortened": 731,
+        "written differently": 308,
+        "split differently": 620,
+        "wrong brand": 1469,
+        "other mistake": 332
        }
       }
      }
@@ -15406,6 +15975,12 @@
         "L1": 0.9394594594594594,
         "L2": 0.9216216216216216,
         "L3": 0.7410810810810811
+       },
+       "lengths": {
+        "1": 0.9233333333333333,
+        "3": 0.8975,
+        "5": 0.8906666666666667,
+        "10": 0.8439166666666666
        },
        "after a wrong cart": 0.0682015638575152,
        "cells": {
@@ -15549,10 +16124,11 @@
        },
        "mistakes": {
         "correct": 19256,
-        "shortened": 1392,
-        "other mistake": 447,
-        "written differently": 243,
-        "wrong brand": 862
+        "shortened": 774,
+        "other mistake": 371,
+        "written differently": 247,
+        "split differently": 677,
+        "wrong brand": 875
        }
       }
      },
@@ -15595,6 +16171,12 @@
         "L1": 0.95,
         "L2": 0.9424324324324325,
         "L3": 0.711081081081081
+       },
+       "lengths": {
+        "1": 0.9033333333333333,
+        "3": 0.8980555555555556,
+        "5": 0.8898333333333334,
+        "10": 0.846
        },
        "after a wrong cart": 0.07425097698653929,
        "cells": {
@@ -15738,10 +16320,11 @@
        },
        "mistakes": {
         "correct": 19266,
-        "shortened": 1269,
-        "other mistake": 375,
-        "written differently": 217,
-        "wrong brand": 1073
+        "shortened": 523,
+        "other mistake": 277,
+        "written differently": 223,
+        "wrong brand": 1082,
+        "split differently": 829
        }
       }
      },
@@ -15784,6 +16367,12 @@
         "L1": 0.9501351351351351,
         "L2": 0.9391891891891891,
         "L3": 0.6887837837837838
+       },
+       "lengths": {
+        "1": 0.9133333333333333,
+        "3": 0.8955555555555555,
+        "5": 0.8813333333333333,
+        "10": 0.8348333333333333
        },
        "after a wrong cart": 0.07192766132346896,
        "cells": {
@@ -15927,10 +16516,11 @@
        },
        "mistakes": {
         "correct": 19078,
-        "shortened": 1333,
-        "written differently": 226,
-        "other mistake": 268,
-        "wrong brand": 1295
+        "shortened": 615,
+        "written differently": 240,
+        "other mistake": 186,
+        "split differently": 765,
+        "wrong brand": 1316
        }
       }
      }
@@ -15975,6 +16565,12 @@
         "L1": 0.9543243243243243,
         "L2": 0.9445945945945946,
         "L3": 0.7722972972972973
+       },
+       "lengths": {
+        "1": 0.9316666666666666,
+        "3": 0.9197222222222222,
+        "5": 0.9075,
+        "10": 0.871
        },
        "after a wrong cart": 0.06322444678609063,
        "cells": {
@@ -16118,10 +16714,11 @@
        },
        "mistakes": {
         "correct": 19767,
-        "shortened": 1462,
-        "written differently": 200,
-        "other mistake": 299,
-        "wrong brand": 472
+        "shortened": 605,
+        "written differently": 206,
+        "other mistake": 233,
+        "split differently": 908,
+        "wrong brand": 481
        }
       }
      },
@@ -16164,6 +16761,12 @@
         "L1": 0.9463513513513514,
         "L2": 0.9267567567567567,
         "L3": 0.6252702702702703
+       },
+       "lengths": {
+        "1": 0.8816666666666667,
+        "3": 0.8688888888888889,
+        "5": 0.846,
+        "10": 0.8129166666666666
        },
        "after a wrong cart": 0.07356479889996563,
        "cells": {
@@ -16307,10 +16910,11 @@
        },
        "mistakes": {
         "correct": 18488,
-        "shortened": 1428,
-        "written differently": 235,
-        "other mistake": 380,
-        "wrong brand": 1669
+        "shortened": 740,
+        "written differently": 239,
+        "other mistake": 321,
+        "split differently": 726,
+        "wrong brand": 1686
        }
       }
      },
@@ -16353,6 +16957,12 @@
         "L1": 0.9598648648648649,
         "L2": 0.9612162162162162,
         "L3": 0.6451351351351351
+       },
+       "lengths": {
+        "1": 0.9166666666666666,
+        "3": 0.8883333333333333,
+        "5": 0.8766666666666667,
+        "10": 0.8318333333333333
        },
        "after a wrong cart": 0.06640159045725647,
        "cells": {
@@ -16496,10 +17106,11 @@
        },
        "mistakes": {
         "correct": 18990,
-        "shortened": 1061,
-        "written differently": 232,
-        "other mistake": 271,
-        "wrong brand": 1646
+        "shortened": 378,
+        "written differently": 242,
+        "other mistake": 196,
+        "split differently": 721,
+        "wrong brand": 1673
        }
       }
      }
@@ -16544,6 +17155,12 @@
         "L1": 0.9227027027027027,
         "L2": 0.9232432432432433,
         "L3": 0.7301351351351352
+       },
+       "lengths": {
+        "1": 0.9183333333333333,
+        "3": 0.9013888888888889,
+        "5": 0.882,
+        "10": 0.83125
        },
        "after a wrong cart": 0.07227926078028747,
        "cells": {
@@ -16687,10 +17304,11 @@
        },
        "mistakes": {
         "correct": 19063,
-        "shortened": 1414,
-        "other mistake": 749,
-        "written differently": 210,
-        "wrong brand": 764
+        "shortened": 806,
+        "other mistake": 661,
+        "written differently": 240,
+        "wrong brand": 774,
+        "split differently": 656
        }
       }
      },
@@ -16733,6 +17351,12 @@
         "L1": 0.9444594594594594,
         "L2": 0.9385135135135135,
         "L3": 0.7331081081081081
+       },
+       "lengths": {
+        "1": 0.9216666666666666,
+        "3": 0.9038888888888889,
+        "5": 0.8963333333333333,
+        "10": 0.8478333333333333
        },
        "after a wrong cart": 0.07181571815718157,
        "cells": {
@@ -16876,10 +17500,11 @@
        },
        "mistakes": {
         "correct": 19359,
-        "shortened": 1254,
-        "other mistake": 727,
-        "written differently": 273,
-        "wrong brand": 587
+        "shortened": 606,
+        "other mistake": 638,
+        "written differently": 290,
+        "wrong brand": 602,
+        "split differently": 705
        }
       }
      },
@@ -16922,6 +17547,12 @@
         "L1": 0.9601351351351352,
         "L2": 0.9502702702702702,
         "L3": 0.7363513513513513
+       },
+       "lengths": {
+        "1": 0.93,
+        "3": 0.9169444444444445,
+        "5": 0.9036666666666666,
+        "10": 0.85875
        },
        "after a wrong cart": 0.07023575638506876,
        "cells": {
@@ -17065,10 +17696,11 @@
        },
        "mistakes": {
         "correct": 19586,
-        "other mistake": 281,
-        "written differently": 247,
-        "shortened": 1198,
-        "wrong brand": 888
+        "other mistake": 238,
+        "written differently": 271,
+        "shortened": 534,
+        "split differently": 677,
+        "wrong brand": 894
        }
       }
      }
@@ -17113,6 +17745,12 @@
         "L1": 0.9731081081081081,
         "L2": 0.9595945945945946,
         "L3": 0.5831081081081081
+       },
+       "lengths": {
+        "1": 0.89,
+        "3": 0.8719444444444444,
+        "5": 0.8641666666666666,
+        "10": 0.81325
        },
        "after a wrong cart": 0.07034287734181689,
        "cells": {
@@ -17256,10 +17894,11 @@
        },
        "mistakes": {
         "correct": 18617,
-        "other mistake": 423,
-        "written differently": 243,
-        "wrong brand": 2227,
-        "shortened": 690
+        "other mistake": 303,
+        "written differently": 245,
+        "wrong brand": 2276,
+        "split differently": 526,
+        "shortened": 233
        }
       }
      },
@@ -17302,6 +17941,12 @@
         "L1": 0.961081081081081,
         "L2": 0.9456756756756757,
         "L3": 0.6936486486486486
+       },
+       "lengths": {
+        "1": 0.9233333333333333,
+        "3": 0.8980555555555556,
+        "5": 0.8941666666666667,
+        "10": 0.8409166666666666
        },
        "after a wrong cart": 0.07415437987857762,
        "cells": {
@@ -17445,10 +18090,11 @@
        },
        "mistakes": {
         "correct": 19243,
-        "written differently": 259,
-        "wrong brand": 1320,
-        "other mistake": 580,
-        "shortened": 798
+        "written differently": 265,
+        "wrong brand": 1337,
+        "other mistake": 462,
+        "split differently": 508,
+        "shortened": 385
        }
       }
      },
@@ -17491,6 +18137,12 @@
         "L1": 0.967972972972973,
         "L2": 0.9617567567567568,
         "L3": 0.6294594594594595
+       },
+       "lengths": {
+        "1": 0.9216666666666666,
+        "3": 0.8941666666666667,
+        "5": 0.8735,
+        "10": 0.8270833333333333
        },
        "after a wrong cart": 0.0703125,
        "cells": {
@@ -17634,10 +18286,11 @@
        },
        "mistakes": {
         "correct": 18938,
-        "other mistake": 445,
-        "written differently": 233,
-        "shortened": 796,
-        "wrong brand": 1788
+        "other mistake": 270,
+        "written differently": 238,
+        "shortened": 308,
+        "wrong brand": 1832,
+        "split differently": 614
        }
       }
      }

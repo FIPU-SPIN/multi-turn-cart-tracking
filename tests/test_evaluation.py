@@ -219,3 +219,17 @@ def test_the_models_are_told_to_correct_misspelled_product_names(setup):
         text = prompts.system(setup, level)
         assert "Write product names as the user does, but correct spelling mistakes." in text
         assert "exactly as the user does" not in text
+
+
+def test_the_second_score_changes_only_the_comparison_of_carts(rows):
+    rows = [r for r in rows if r["conversation"]["spec"]["level"] == "L3"]
+    result = run_setup(rows, "A", "gold", Scripted(rows, "A"))
+    for r in result:
+        for turn in r["turns"]:
+            for item in turn["cart"]["cart"]:
+                words = [item["attributes"]["variant"], item["product"]]
+                item["product"], item["attributes"]["variant"] = " ".join(w for w in words if w), None
+    strict, second = score.turns(rows, result), score.turns(rows, result, score.same_words)
+    assert all(s["correct"] for s in second) and not all(s["correct"] for s in strict)
+    result[0]["turns"][0]["valid"] = False
+    assert not score.turns(rows, result, score.same_words)[0]["correct"]
