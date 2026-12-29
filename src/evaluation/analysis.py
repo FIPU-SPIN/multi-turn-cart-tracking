@@ -1,6 +1,8 @@
-"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=FOLDER
+"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=42:FOLDER,43:FOLDER
 
-Writes OUT/numbers.json, which the figures are drawn from, and OUT/analysis.md.
+Writes OUT/numbers.json, which the figures are drawn from, and OUT/analysis.md. With several seeds, "lora" holds their
+mean and "by seed" every single one. Intervals come from drawing conversations again, with the answers of all seeds together.
+They do not cover how much the result changes from seed to seed. For that, look at the lowest and highest seed.
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from evaluation import naming, score
 from evaluation.prompts import SETUPS
 from evaluation.report import table
 from evaluation.run import MODELS, MODES
-from evaluation.tables import by_talk, interval, successes
+from evaluation.tables import by_talk, interval_of, recovery, successes
 from sim.conversation import conversation_from_dict
 from sim.schema import ATTRIBUTE_FIELDS, LEVELS, Cart, cart_from_json
 from writer.work import load_rows
@@ -84,6 +86,63 @@ def _value(line, field: str) -> tuple | None:
     return None if value is None else (line.product, value)
 
 
+def average(values: Sequence):
+    """The mean of numbers that are nested in the same way. A name that is missing in one of them counts as 0 there."""
+    first = values[0]
+    if isinstance(first, Mapping):
+        return {k: average([v.get(k, 0) for v in values]) for k in dict.fromkeys(k for v in values for k in v)}
+    if isinstance(first, (list, tuple)):
+        return [average(v) for v in zip(*values, strict=True)]
+    if any(v is None for v in values):
+        if all(v is None for v in values):
+            return None
+        raise ValueError("only some seeds have a value")
+    return first if len(values) == 1 else sum(values) / len(values)
+
+
+def _together(seeds: Sequence[Mapping[str, tuple[int, int]]]) -> dict[str, tuple[int, int]]:
+    """(correct carts, carts) of every conversation, all seeds added up."""
+    assert all(s.keys() == seeds[0].keys() for s in seeds)
+    return {i: (sum(s[i][0] for s in seeds), sum(s[i][1] for s in seeds)) for i in seeds[0]}
+
+
+def combine(runs: Sequence[dict]) -> dict:
+    """One run from the runs of all seeds: means, and limits, drops and intervals made from the means."""
+    out = average([{k: v for k, v in run.items() if k != "talks"} for run in runs])
+    talks = _together([run["talks"] for run in runs])
+    by_shape = {_split(c): share for c, share in out["cells"].items() if c.startswith("core-")}
+    groups = defaultdict(list)
+    for i, talk in talks.items():
+        shape = _split(i.rsplit("-", 1)[0])
+        if shape[0] > 1:
+            groups[shape].append(talk)
+    out["core interval"] = interval_of(list(talks.values()))
+    out["limits"] = {
+        f"{level} {refs}": {
+            f"{line:.2f}": limit({n: by_shape[n, level, "explicit" if n == 1 else refs] for n in LENGTHS}, line) for line in LINES
+        } for level in LEVELS for refs in REFERENCES
+    }
+    out["drops"] = drops(groups)
+    return out
+
+
+def compare(a: Sequence[Mapping], b: Sequence[Mapping], n: int = 1000) -> dict:
+    """How many more carts b has right than a, for every seed and for all, with a 95% interval from drawing the same
+    conversations for both. a, b: for every seed, (correct carts, carts) of every conversation."""
+    share = lambda talks: sum(right for right, _ in talks) / sum(size for _, size in talks)
+    by_seed = [share(y.values()) - share(x.values()) for x, y in zip(a, b, strict=True)]
+    x, y = _together(a), _together(b)
+    pairs = [(y[i][0] - x[i][0], x[i][1]) for i in x]
+    rng = random.Random(0)
+    values = sorted(share(rng.choices(pairs, k=len(pairs))) for _ in range(n))
+    return {"difference": share(pairs), "interval": (values[int(0.025 * n)], values[int(0.975 * n) - 1]), "by seed": by_seed}
+
+
+def seed_folders(text: str) -> dict[str, str]:
+    """42:FOLDER,43:FOLDER to folders by seed. A folder alone has no seed."""
+    return dict(part.split(":", 1) if ":" in part else ("", part) for part in text.split(","))
+
+
 def _share(scored: Sequence[dict]) -> float | None:
     return sum(s["correct"] for s in scored) / len(scored) if scored else None
 
@@ -99,12 +158,6 @@ def _free(rows: Sequence[dict], results: Sequence[dict]) -> dict:
     for s in scored:
         cells[s["cell"]].append(s)
     core = [s for s in scored if s["cell"].startswith("core-")]
-    grid = {c: _share(v) for c, v in cells.items() if c.startswith("core-")}
-    by_shape = {_split(c): share for c, share in grid.items()}
-    talks = {
-        _split(c): [(sum(s["correct"] for s in t), len(t)) for t in by_talk(v).values()]
-        for c, v in cells.items() if c.startswith("core-") and _split(c)[0] > 1
-    }
     long = [s for s in core if "-t10-" in s["cell"]]
     by_id = {r["conversation"]["id"]: conversation_from_dict(r["conversation"]) for r in rows}
     pairs = defaultdict(list)
@@ -114,18 +167,16 @@ def _free(rows: Sequence[dict], results: Sequence[dict]) -> dict:
             pairs[conv.spec.level] += [
                 (turn.cart, cart_from_json(got["cart"], conv.spec.level)) for turn, got in zip(conv.turns, result["turns"], strict=True)
             ]
-    good = successes(core)
+    good, after = successes(core), recovery(core)
     return {
-        "all": _share(scored), "core": _share(core), "core interval": interval(core), "conversations": sum(good) / len(good),
+        "all": _share(scored), "core": _share(core), "core interval": None, "conversations": sum(good) / len(good),
+        "levels": {level: _share([s for s in core if f"-{level}-" in s["cell"]]) for level in LEVELS},
+        "after a wrong cart": after[0] / after[1] if after[1] else None,
         "cells": {c: _share(v) for c, v in cells.items()},
-        "limits": {
-            f"{level} {refs}": {
-                f"{line:.2f}": limit({n: by_shape[n, level, "explicit" if n == 1 else refs] for n in LENGTHS}, line) for line in LINES
-            } for level in LEVELS for refs in REFERENCES
-        },
-        "drops": drops(talks), "alive": alive(long), "by message": _by_message(long),
+        "limits": None, "drops": None, "alive": alive(long), "by message": _by_message(long),
         "f1": {level: field_f1(pairs[level]) for level in LEVELS},
         "mistakes": naming.count(rows, results)["main grid"],
+        "talks": {i: (sum(s["correct"] for s in t), len(t)) for i, t in by_talk(core).items()},
     }
 
 
@@ -152,25 +203,61 @@ def _job(job: tuple[Path, Path, str]) -> dict:
 
 def main() -> None:
     data, out = Path(sys.argv[1]), Path(sys.argv[2])
-    folders = dict(a.split("=", 1) for a in sys.argv[3:])
-    jobs = [
-        (kind, m, s, mode, path) for kind, folder in folders.items() for m in MODELS for s in SETUPS for mode in MODES
-        if (path := Path(folder) / f"{m}-{s}-{mode}.jsonl").exists()
-    ]
-    found: dict = {kind: defaultdict(lambda: defaultdict(dict)) for kind in folders}
+    folders = {kind: seed_folders(text) for kind, text in (a.split("=", 1) for a in sys.argv[3:])}
+    jobs = {
+        (kind, m, s, mode, seed): (data, path, mode) for kind, seeds in folders.items() for m in MODELS for s in SETUPS
+        for mode in MODES for seed, folder in seeds.items() if (path := Path(folder) / f"{m}-{s}-{mode}.jsonl").exists()
+    }
+    runs = defaultdict(dict)
     with ProcessPoolExecutor(16) as pool:
-        for (kind, m, s, mode, _), numbers in zip(jobs, pool.map(_job, [(data, j[4], j[3]) for j in jobs]), strict=True):
-            found[kind][m][s][mode] = numbers
+        for (*run, seed), numbers in zip(jobs, pool.map(_job, jobs.values()), strict=True):
+            runs[tuple(run)][seed] = numbers
+        assert all(r.keys() == folders[run[0]].keys() for run, r in runs.items()), "a seed is missing"
+        todo = {(run, seed): [r[seed]] if seed else list(r.values()) for run, r in runs.items() for seed in ("", *filter(None, r))}
+        free = [k for k in todo if k[0][3] == "free"]
+        done = {k: average(v) for k, v in todo.items() if k[0][3] == "gold"}
+        done |= zip(free, pool.map(combine, [todo[k] for k in free]), strict=True)
+        talks = {run[:3]: [x["talks"] for x in r.values()] for run, r in runs.items() if run[3] == "free"}
+        pairs = [(kind, m, a, b) for kind, m, a in talks for b in SETUPS if b > a and (kind, m, b) in talks]
+        found_pairs = list(pool.map(compare, [talks[k, m, a] for k, m, a, _ in pairs], [talks[k, m, b] for k, m, _, b in pairs]))
+    tree = lambda: defaultdict(tree)
+    found = {**{kind: tree() for kind in folders}, "by seed": tree(), "setups": tree()}
+    for ((kind, m, s, mode), seed), numbers in done.items():
+        (found["by seed"][kind][seed] if seed else found[kind])[m][s][mode] = numbers
+    for (kind, m, a, b), numbers in zip(pairs, found_pairs, strict=True):
+        found["setups"][kind][m][f"{b} - {a}"] = numbers
     out.mkdir(parents=True, exist_ok=True)
     (out / "numbers.json").write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
     (out / "analysis.md").write_text(report(found), encoding="utf-8")
 
 
 def report(found: Mapping) -> str:
-    runs = [(kind, m, s, r["free"]) for kind, models in found.items() for m, setups in models.items() for s, r in setups.items()]
+    kinds = [kind for kind in found if kind not in ("by seed", "setups")]
+    runs = [(kind, m, s, r["free"]) for kind in kinds for m, setups in found[kind].items() for s, r in setups.items()]
     points = lambda d: f"{100 * d[0]:+.1f} ({100 * d[1]:+.1f} to {100 * d[2]:+.1f})"
     percent = lambda v: "-" if v is None else f"{100 * v:.1f}%"
+
+    def spread(kind: str, m: str, s: str, mode: str, field: str) -> str:
+        """The mean, and the lowest and highest seed if there are several."""
+        seeds = [models[m][s][mode][field] for models in found["by seed"].get(kind, {}).values()]
+        extra = f" ({100 * min(seeds):.1f} to {100 * max(seeds):.1f})" if seeds else ""
+        return percent(found[kind][m][s][mode][field]) + extra
+
     parts = [
+        "Numbers with several seeds are means. In brackets: the lowest and the highest seed, if nothing else is said.\n",
+        "### Main grid: messages with a fully correct cart\n\n" + table(
+            ["results", "model", "setup", "own answers", "95% interval (conversations)", "correct history", "whole conversations", "correct after a wrong one"],
+            [[kind, m, s, spread(kind, m, s, "free", "core"), " to ".join(percent(v) for v in f["core interval"]), spread(kind, m, s, "gold", "core"),
+              spread(kind, m, s, "free", "conversations"), spread(kind, m, s, "free", "after a wrong cart")] for kind, m, s, f in runs],
+        ),
+        "### Setups compared, main grid, own answers, in points\n\n" + table(
+            ["results", "model", "pair", "difference (95% interval, conversations)", "every seed"],
+            [[kind, m, pair, points((d["difference"], *d["interval"])), ", ".join(f"{100 * v:+.1f}" for v in d["by seed"])]
+             for kind, models in found["setups"].items() for m, pairs in models.items() for pair, d in pairs.items()],
+        ),
+        "### Main grid by level of detail, own answers\n\n" + table(
+            ["results", "model", "setup", *LEVELS], [[kind, m, s, *(percent(f["levels"][l]) for l in LEVELS)] for kind, m, s, f in runs],
+        ),
         "### Most messages with at least 90 / 95 / 99% correct carts at every length up to there (0: not even one message)\n\n" + table(
             ["results", "model", "setup", *(f"{l} {r}" for l in LEVELS for r in REFERENCES)],
             [[kind, m, s, *(" / ".join(str(v) for v in f["limits"][f"{l} {r}"].values()) for l in LEVELS for r in REFERENCES)] for kind, m, s, f in runs],

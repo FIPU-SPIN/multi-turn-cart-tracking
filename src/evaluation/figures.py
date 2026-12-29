@@ -23,7 +23,7 @@ KINDS = {"few-shot": "Few-shot", "lora": "LoRA"}
 SETUPS = {"A": "A: whole cart", "B": "B: operations from history", "C": "C: operations from own cart"}
 COLORS = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}
 INK, SOFT, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-# From, colour, colour of the number, name. The reliability lines are 90, 95 and 99%.
+# From, colour, colour of the number, name. The lines are 90, 95 and 99%.
 BINS = [
     (0.99, "#0e3d7e", "white", "99% or more"), (0.95, "#1b64be", "white", "95 to 99%"), (0.90, "#519ced", INK, "90 to 95%"),
     (0.80, "#b6d5f8", INK, "80 to 90%"), (0.0, "#f3f3f3", SOFT, "under 80%"),
@@ -78,6 +78,12 @@ def difficulty(numbers: dict):
     return fig
 
 
+def band(numbers: dict, kind: str, m: str, s: str, mode: str) -> tuple[list[float], list[float]] | None:
+    """The lowest and highest seed at every message, in percent. None without several seeds."""
+    seeds = [models[m][s][mode]["by message"] for models in numbers.get("by seed", {}).get(kind, {}).values()]
+    return tuple([100 * f(v) for v in zip(*seeds)] for f in (min, max)) if len(seeds) > 1 else None
+
+
 def by_message(numbers: dict):
     fig, axes = plt.subplots(2, 7, figsize=(11, 4.6), sharex=True, sharey=True)
     for row, kind in zip(axes, KINDS):
@@ -88,6 +94,8 @@ def by_message(numbers: dict):
             for s, runs in numbers[kind][m].items():
                 for mode, style in (("free", "-"), ("gold", (0, (2, 1.5)))):
                     ax.plot(range(1, 11), [100 * v for v in runs[mode]["by message"]], color=COLORS[s], ls=style, lw=1.6 if mode == "free" else 1.1)
+                    if mode == "free" and (edges := band(numbers, kind, m, s, mode)):
+                        ax.fill_between(range(1, 11), *edges, color=COLORS[s], alpha=0.18, lw=0)
             ax.set_title(NAMES[m])
             ax.set(xlim=(0.6, 10.4), ylim=(0, 101), xticks=(1, 5, 10), yticks=(0, 25, 50, 75, 100))
             ax.grid(axis="y", color=GRID, lw=0.6)
@@ -98,6 +106,8 @@ def by_message(numbers: dict):
         ax.tick_params(labelbottom=True)
     lines = [Line2D([], [], color=COLORS[s], lw=1.8, label=SETUPS[s].replace(": ", ":\n").replace(" from ", "\nfrom ")) for s in SETUPS]
     lines += [Line2D([], [], color=SOFT, lw=1.6, label="own answers"), Line2D([], [], color=SOFT, lw=1.1, ls=(0, (2, 1.5)), label="correct history")]
+    if "lora" in numbers.get("by seed", {}):
+        lines.append(Patch(color=SOFT, alpha=0.25, lw=0, label="lowest to highest seed"))
     axes[1][6].legend(handles=lines, loc="center left", bbox_to_anchor=(-0.1, 0.45), labelspacing=0.7)
     fig.tight_layout()
     return fig

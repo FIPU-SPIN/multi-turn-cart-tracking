@@ -226,3 +226,6 @@ __marimo__/
 envs/
 models/
 *.o[0-9]*
+
+# Unpacked answers, the packed ones are in git
+results/**/*.jsonl

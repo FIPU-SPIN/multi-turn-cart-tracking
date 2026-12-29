@@ -12,8 +12,6 @@ After every message of a customer, the cart must be right. We compare three ways
 
 Seven models are tested with three example conversations in the prompt (few-shot), and six of them also after LoRA training. The paper describes the method in full.
 
-**Status:** code and data are complete. The model answers, scores and figures will be added when all training runs are finished.
-
 ## Example
 
 | Customer | Correct cart after the message |
@@ -34,6 +32,7 @@ The products have three levels of detail: product and quantity (L1), also a unit
 | `data/sentences` | the sentences with gaps that the messages are made from |
 | `data/raw`, `data/styles` | product names of the earlier study, and descriptions of speaking styles |
 | `prompts` | example conversations for few-shot, and prompts of an unused local writer |
+| `results` | model answers, scores and figures (see below) |
 | `src/sim` | makes conversations and computes the correct cart after every message |
 | `src/writer` | turns the operations into messages and adds typing errors and spoken style |
 | `src/training` | LoRA training, and merging an adapter into its model |
@@ -80,11 +79,11 @@ The scripts in `jobs` were written for a PBS cluster with NVIDIA A100 GPUs (40 G
 # Few-shot, all three setups
 qsub -v MODEL=qwen3.5-2b,DATA=data/benchmark-1.0/test.jsonl,OUT=results/benchmark-1.0,GOLD=core- jobs/eval.pbs
 
-# LoRA training of one setup (A, B or C) with one seed
+# LoRA training of one setup (A, B or C) with one seed (we used 42, 43 and 44)
 qsub -v MODEL=qwen3.5-2b,SETUP=B,SEED=42 jobs/train.pbs
 
 # Test of the trained models, after all three setups are trained
-qsub -v MODEL=qwen3.5-2b,SEED=42,DATA=data/benchmark-1.0/test.jsonl,OUT=results/benchmark-1.0-lora,GOLD=core- jobs/eval_trained.pbs
+qsub -v MODEL=qwen3.5-2b,SEED=42,DATA=data/benchmark-1.0/test.jsonl,OUT=results/benchmark-1.0-lora-seed42,GOLD=core- jobs/eval_trained.pbs
 
 # Time and energy per message
 qsub -v MODEL=qwen3.5-2b,KIND=few-shot jobs/cost.pbs
@@ -93,6 +92,42 @@ qsub -v MODEL=qwen3.5-2b,KIND=few-shot jobs/cost.pbs
 Model names: `qwen3.5-0.8b`, `qwen3.5-2b`, `llama3.2-3b`, `qwen3.5-4b`, `llama3.1-8b`, `qwen3.5-9b` and `gemma4-12b` (few-shot only).
 
 `GOLD=core-` also runs the main part of the benchmark with a correct history, where the model's earlier answers are replaced by the correct ones. This separates the effect of earlier mistakes from the effect of conversation length.
+
+## Results
+
+Messages with a fully correct cart (%), main part of the benchmark, each model continuing from its own answers. LoRA: the mean of three seeds, with the lowest and highest seed in brackets.
+
+| Model | Few-shot A | Few-shot B | Few-shot C | LoRA A | LoRA B | LoRA C |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5 0.8B | 18.8 | 32.2 | 23.5 | 82.9 (81.8 to 83.6) | 83.2 (82.0 to 84.8) | 81.1 (78.9 to 83.0) |
+| Qwen3.5 2B | 45.4 | 66.2 | 60.1 | 86.0 (83.8 to 87.3) | 86.9 (85.8 to 87.9) | 82.6 (80.1 to 84.4) |
+| Llama 3.2 3B | 52.7 | 61.0 | 67.3 | 86.5 (85.6 to 87.9) | 86.7 (85.3 to 87.5) | 88.4 (88.1 to 88.9) |
+| Qwen3.5 4B | 82.0 | 80.6 | 85.4 | 85.3 (84.1 to 86.7) | 88.3 (86.8 to 89.6) | 86.8 (85.9 to 87.6) |
+| Llama 3.1 8B | 70.3 | 76.2 | 64.5 | 86.9 (83.9 to 91.5) | 87.9 (86.7 to 89.7) | 86.1 (83.2 to 89.8) |
+| Qwen3.5 9B | 86.7 | 88.4 | 89.8 | 89.7 (89.0 to 90.4) | 85.7 (83.3 to 87.2) | 86.6 (85.3 to 88.8) |
+| Gemma 4 12B | 90.3 | 91.9 | 90.6 |  |  |  |
+
+| Folder | Content |
+| --- | --- |
+| `results/analysis` | the final numbers (`numbers.json`), the same as tables (`analysis.md`, `cost.md`), and the figures |
+| `results/few-shot` | answers and tables of the seven models without training |
+| `results/lora-seed42`, `-seed43`, `-seed44` | answers and tables of the trained models |
+| `results/cost` | answers with time and GPU energy per message (LoRA: seed 42) |
+
+In `numbers.json`, `lora` is the mean of the three seeds, `by seed` holds every seed, and `setups` compares the three setups. `free` means that the model continued from its own answers, `gold` that it got the correct history.
+
+There is one packed file of answers per model, setup and mode. The `.json` file next to it records the exact model version, prompts, package versions and training settings of the run. The `git_commit` in these records belongs to our internal repository. `SHA256SUMS` holds the hashes of the unpacked files.
+
+All numbers can be computed again from the answers, without a GPU:
+
+```bash
+find results -name "*.jsonl.xz" -exec xz -dk {} +
+export PYTHONPATH=src
+R=results
+python3 -m evaluation.analysis data/benchmark-1.0/test.jsonl rebuilt few-shot=$R/few-shot lora=42:$R/lora-seed42,43:$R/lora-seed43,44:$R/lora-seed44
+python3 -m evaluation.cost_tables rebuilt few-shot=$R/cost/few-shot lora=$R/cost/lora
+python3 -m evaluation.figures rebuilt    # needs matplotlib
+```
 
 ## Licence
 

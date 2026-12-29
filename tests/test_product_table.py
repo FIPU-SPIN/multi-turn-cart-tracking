@@ -63,7 +63,7 @@ def attribute_values(product):
 
 
 def test_the_products_are_those_of_the_noisy_paper(tables):
-    raw = json.loads((DATA / "raw" / "noisy_products.json").read_text(encoding="utf-8"))
+    raw = json.loads((DATA / "raw" / "product_names.json").read_text(encoding="utf-8"))
     assert (len(raw["train"]), len(raw["heldout"])) == (250, 176)
     for name in TABLES:
         assert sorted(p.name for p in tables[name]) == sorted(map(normalize_text, raw[name]))

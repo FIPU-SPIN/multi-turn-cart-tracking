@@ -1,0 +1,34 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "chat_template": {
+  "enable_thinking": false
+ },
+ "max_tokens": 1536,
+ "context": 16384,
+ "versions": {
+  "vllm": "0.32.0",
+  "transformers": "5.19.0",
+  "torch": "2.13.0+cu129"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "data": "data/benchmark-1.0/test.jsonl",
+ "benchmark": {
+  "version": "1.0",
+  "sha256": "8e79d2f29be27eadbe3439acdf08e897be19394c51fc0fe3d0764f506e7b9b7d"
+ },
+ "prompts": "e3",
+ "examples_in_prompt": false,
+ "git_commit": "f76c588cc279c00f549bd8ec9f56c7befa1339fe",
+ "date": "2026-12-28T16:41:37+00:00",
+ "host": "x8000c2s6b0n0",
+ "system_prompts": {
+  "A-L1": "You keep track of the shopping cart of a user. After each message of the user, answer with the whole cart as it is after that message.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"cart\": [{\"product\": text, \"quantity\": whole number}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- New products go at the end of the cart. If the user adds more of an item that is there, add up the quantities.\n- If the user takes back the last change, the cart is again as it was before the previous message.\n- If the user corrects the previous message, the correction replaces it.\n- An empty cart is {\"cart\": []}.",
+  "A-L2": "You keep track of the shopping cart of a user. After each message of the user, answer with the whole cart as it is after that message.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"cart\": [{\"product\": text, \"quantity\": whole number, \"unit\": text or null}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- unit is one of g, kg, ml, l, bottle, can, jar, carton, always in this form. If the user says no unit, it is null. Keep the quantity in the unit that the user says.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- New products go at the end of the cart. If the user adds more of an item that is there, add up the quantities.\n- If the user takes back the last change, the cart is again as it was before the previous message.\n- If the user corrects the previous message, the correction replaces it.\n- An empty cart is {\"cart\": []}.",
+  "A-L3": "You keep track of the shopping cart of a user. After each message of the user, answer with the whole cart as it is after that message.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"cart\": [{\"product\": text, \"quantity\": whole number, \"unit\": text or null, \"attributes\": {\"brand\": text or null, \"size\": text or null, \"variant\": text or null}}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- unit is one of g, kg, ml, l, bottle, can, jar, carton, always in this form. If the user says no unit, it is null. Keep the quantity in the unit that the user says.\n- product is only the name of the item. Brand, size and variant go into attributes, never into product: for \"red apples from mirdane\" the product is \"apples\", the brand \"mirdane\" and the variant \"red\". Fixed names such as \"hot dogs\" stay whole.\n- size is one of small, medium, large, family size. variant is the kind, such as a colour, flavour or material. What the user does not say is null. Never guess.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- New products go at the end of the cart. If the user adds more of an item that is there, add up the quantities.\n- If the user takes back the last change, the cart is again as it was before the previous message.\n- If the user corrects the previous message, the correction replaces it.\n- An empty cart is {\"cart\": []}."
+ },
+ "conversations": 100,
+ "warm_up": 6,
+ "idle_watts": 54.188699984550475,
+ "adapter": "models/lora/qwen3.5-9b/A/seed42/epoch3"
+}

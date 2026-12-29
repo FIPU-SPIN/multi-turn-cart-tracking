@@ -37,7 +37,11 @@ def successes(scored: Sequence[dict]) -> list[bool]:
 
 def interval(scored: Sequence[dict], n: int = 1000) -> tuple[float, float]:
     """95% interval of the share of correct turns, from drawing whole conversations again."""
-    talks = [(sum(s["correct"] for s in talk), len(talk)) for talk in by_talk(scored).values()]
+    return interval_of([(sum(s["correct"] for s in talk), len(talk)) for talk in by_talk(scored).values()], n)
+
+
+def interval_of(talks: Sequence[tuple[int, int]], n: int = 1000) -> tuple[float, float]:
+    """The same from (correct carts, carts) of every conversation."""
     rng = random.Random(0)
     values = []
     for _ in range(n):

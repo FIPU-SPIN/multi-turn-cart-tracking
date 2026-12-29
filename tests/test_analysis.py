@@ -1,7 +1,7 @@
 """The numbers of the final analysis."""
 import pytest
 
-from evaluation.analysis import alive, drops, field_f1, limit
+from evaluation.analysis import alive, average, combine, compare, drops, field_f1, limit, seed_folders
 from sim.schema import Attributes, Line
 
 
@@ -34,3 +34,56 @@ def test_a_value_counts_with_its_product_and_null_is_no_value():
     assert f1["brand"] == 1.0
     assert f1["unit"] == 0.0
     assert f1["size"] is None
+
+
+def test_seeds_are_averaged_value_by_value():
+    one = {"core": 0.8, "by message": [1.0, 0.5], "f1": {"unit": None}, "mistakes": {"correct": 3, "shortened": 1}}
+    two = {"core": 0.6, "by message": [0.0, 0.5], "f1": {"unit": None}, "mistakes": {"correct": 4}}
+    found = average([one, two])
+    assert found["core"] == pytest.approx(0.7)
+    assert found["by message"] == [0.5, 0.5]
+    assert found["f1"] == {"unit": None}
+    assert found["mistakes"] == {"correct": 3.5, "shortened": 0.5}
+
+
+def test_a_value_that_only_one_seed_has_is_an_error():
+    with pytest.raises(ValueError):
+        average([{"core": 0.8}, {"core": None}])
+
+
+def _run(right_at_ten):
+    """One seed: every conversation right, except 10 messages at L1 with this many right carts of 10."""
+    cells, talks = {}, {}
+    for t in (1, 3, 5, 10):
+        for level in ("L1", "L2", "L3"):
+            for refs in ("explicit",) if t == 1 else ("explicit", "mixed"):
+                right = right_at_ten if (t, level) == (10, "L1") else t
+                name = f"core-t{t}-{level}-{refs}"
+                cells[name] = right / t
+                talks |= {f"{name}-{n}": (right, t) for n in (1, 2)}
+    core = sum(r for r, _ in talks.values()) / sum(n for _, n in talks.values())
+    return {"core": core, "core interval": (0.0, 0.0), "cells": cells, "limits": {}, "drops": {}, "talks": talks}
+
+
+def test_limits_and_intervals_come_from_the_mean_of_the_seeds():
+    found = combine([_run(10), _run(10), _run(7)])
+    assert found["cells"]["core-t10-L1-mixed"] == pytest.approx(0.9)
+    assert found["limits"]["L1 mixed"]["0.90"] == 10  # the mean of the three limits would be 8.3
+    assert found["limits"]["L1 mixed"]["0.95"] == 5
+    assert found["drops"]["length"][0] == pytest.approx(1 / 30)
+    assert found["core interval"][0] <= found["core"] <= found["core interval"][1]
+    assert "talks" not in found
+
+
+def test_setups_are_compared_on_the_same_conversations_in_every_seed():
+    a = [{"x": (5, 10), "y": (5, 10)}, {"x": (6, 10), "y": (6, 10)}]
+    b = [{"x": (7, 10), "y": (7, 10)}, {"x": (5, 10), "y": (5, 10)}]
+    found = compare(a, b, 50)
+    assert found["by seed"] == pytest.approx([0.2, -0.1])
+    assert found["difference"] == pytest.approx(0.05)
+    assert found["interval"] == pytest.approx((0.05, 0.05))
+
+
+def test_seeds_are_named_on_the_command_line():
+    assert seed_folders("results/x") == {"": "results/x"}
+    assert seed_folders("42:results/x,43:results/y") == {"42": "results/x", "43": "results/y"}

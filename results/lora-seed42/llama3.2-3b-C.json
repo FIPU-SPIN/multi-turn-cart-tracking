@@ -1,0 +1,97 @@
+{
+ "model": "meta-llama/Llama-3.2-3B-Instruct",
+ "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+ "chat_template": {
+  "date_string": "26 Jul 2024"
+ },
+ "max_tokens": 1536,
+ "context": 16384,
+ "versions": {
+  "vllm": "0.32.0",
+  "transformers": "5.19.0",
+  "torch": "2.13.0+cu129"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "data": "data/benchmark-1.0/test.jsonl",
+ "benchmark": {
+  "version": "1.0",
+  "sha256": "8e79d2f29be27eadbe3439acdf08e897be19394c51fc0fe3d0764f506e7b9b7d"
+ },
+ "gold_cells": "core-",
+ "prompts": "e3",
+ "examples_in_prompt": false,
+ "git_commit": "473aaf66b1c8074d4bb2f2feb59f957a416f48e5",
+ "date": "2026-12-27T20:56:55+00:00",
+ "host": "x8000c1s5b0n1",
+ "system_prompts": {
+  "C-L1": "You keep track of the shopping cart of a user. You get the current cart, the previous message with its operations, and the new message. Answer with the operations that the new message asks for. Do not repeat the previous operations.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"operations\": [{\"action\": text, \"product\": text, \"quantity\": whole number or null}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- action is one of add, remove, update, undo, clear.\n- add: a new item, or more of an item. quantity is what is added.\n- remove: take an item out. quantity is what is taken away, or null for the whole item.\n- update: set a new quantity or change the item. What stays the same is null or repeated.\n- undo: take back all changes of the previous message. clear: empty the cart. Everything else is null for both.\n- If the user corrects the previous message, answer with undo and then the right operation.\n- If the user points at an item without naming it, find it in the cart and write its product.",
+  "C-L2": "You keep track of the shopping cart of a user. You get the current cart, the previous message with its operations, and the new message. Answer with the operations that the new message asks for. Do not repeat the previous operations.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"operations\": [{\"action\": text, \"product\": text, \"quantity\": whole number or null, \"unit\": text or null}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- unit is one of g, kg, ml, l, bottle, can, jar, carton, always in this form. If the user says no unit, it is null. Keep the quantity in the unit that the user says.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- action is one of add, remove, update, undo, clear.\n- add: a new item, or more of an item. quantity is what is added.\n- remove: take an item out. quantity is what is taken away, or null for the whole item.\n- update: set a new quantity or change the item. What stays the same is null or repeated.\n- undo: take back all changes of the previous message. clear: empty the cart. Everything else is null for both.\n- If the user corrects the previous message, answer with undo and then the right operation.\n- If the user points at an item without naming it, find it in the cart and write its product.\n- To add more of an item, repeat its unit.",
+  "C-L3": "You keep track of the shopping cart of a user. You get the current cart, the previous message with its operations, and the new message. Answer with the operations that the new message asks for. Do not repeat the previous operations.\n\nRules:\n- Answer only with JSON of this form, without any other text. Stop after it. The form: {\"operations\": [{\"action\": text, \"product\": text, \"quantity\": whole number or null, \"unit\": text or null, \"attributes\": {\"brand\": text or null, \"size\": text or null, \"variant\": text or null}}, ...]}\n- Always write every key. Write product names as the user does, but correct spelling mistakes.\n- unit is one of g, kg, ml, l, bottle, can, jar, carton, always in this form. If the user says no unit, it is null. Keep the quantity in the unit that the user says.\n- product is only the name of the item. Brand, size and variant go into attributes, never into product: for \"red apples from mirdane\" the product is \"apples\", the brand \"mirdane\" and the variant \"red\". Fixed names such as \"hot dogs\" stay whole.\n- size is one of small, medium, large, family size. variant is the kind, such as a colour, flavour or material. What the user does not say is null. Never guess.\n- \"The first one\", \"the second one\" and so on mean the position in the cart.\n- action is one of add, remove, update, undo, clear.\n- add: a new item, or more of an item. quantity is what is added.\n- remove: take an item out. quantity is what is taken away, or null for the whole item.\n- update: set a new quantity or change the item. What stays the same is null or repeated.\n- undo: take back all changes of the previous message. clear: empty the cart. Everything else is null for both.\n- If the user corrects the previous message, answer with undo and then the right operation.\n- If the user points at an item without naming it, find it in the cart and write its product.\n- To add more of an item, repeat its unit and attributes. To remove or update an item, repeat its attributes."
+ },
+ "adapter": {
+  "folder": "models/lora/llama3.2-3b/C/seed42/epoch3",
+  "training": {
+   "model": "meta-llama/Llama-3.2-3B-Instruct",
+   "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+   "setup": "C",
+   "seed": 42,
+   "best_epoch": 3,
+   "log": [
+    {
+     "epoch": 0,
+     "val_loss": 0.06986263801714737
+    },
+    {
+     "epoch": 1,
+     "step": 683,
+     "val_loss": 0.0010077494735435618
+    },
+    {
+     "epoch": 2,
+     "step": 1366,
+     "val_loss": 0.00029412515244329617
+    },
+    {
+     "epoch": 3,
+     "step": 2049,
+     "val_loss": 0.00024145636903104655
+    }
+   ],
+   "steps": 2049,
+   "lr": 0.0001,
+   "warmup": 0.03,
+   "messages_per_step": 32,
+   "tokens_at_once": 8192,
+   "checkpointing": true,
+   "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.05,
+    "layers": 196,
+    "parameters": 48627712
+   },
+   "precision": "bf16, adapter in 32 bits",
+   "prompts": "e3",
+   "examples_in_prompt": false,
+   "data": {
+    "version": "1.0",
+    "sha256": {
+     "train.jsonl": "42282c67635154ec4b4cf41ca23f7aed4bff32d2bf558f13ee724bcc5db53085",
+     "val.jsonl": "f5fd6c4b0dc3ea57291fbdde8c13921f2962e6b088d09ad5118c2c691c3fbd11"
+    }
+   },
+   "seconds": 10606,
+   "peak_gib": 11.1,
+   "gpu": "NVIDIA A100-SXM4-40GB",
+   "host": "x8000c1s5b0n0",
+   "job": "2757959.x3000c0s25b0n0.hsn.hpc.srce.hr",
+   "git_commit": "18a22dddf26d7d252df548921cbb12cf73fdfa67",
+   "date": "2026-12-27T03:16:08+00:00",
+   "versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+   }
+  }
+ }
+}
