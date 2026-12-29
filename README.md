@@ -109,14 +109,25 @@ Messages with a fully correct cart (%), main part of the benchmark, each model c
 | Folder | Content |
 | --- | --- |
 | `results/analysis` | the final numbers (`numbers.json`), the same as tables (`analysis.md`, `cost.md`), and the figures |
-| `results/second-score` | the same numbers with the second score, and both scores side by side (`both.md`) |
+| `results/lenient-score` | the same numbers with the lenient score, and both scores side by side (`both.md`) |
 | `results/few-shot` | answers and tables of the seven models without training |
 | `results/lora-seed42`, `-seed43`, `-seed44` | answers and tables of the trained models |
 | `results/cost` | answers with time and GPU energy per message (LoRA: seed 42) |
 
 In `numbers.json`, `lora` is the mean of the three seeds, `by seed` holds every seed, and `setups` compares the three setups. `free` means that the model continued from its own answers, `gold` that it got the correct history.
 
-**Second score.** The product lists do not always split name and variant in the same way: "fresh basil" is a product name, but for cilantro "fresh" is a variant. The main score is strict, so "tea" with the variant "jasmine" is wrong for "jasmine tea". The second score compares the words of name and variant together and accepts this. Everything else has to be correct as before. It was added after the first results were known. All numbers in this README use the strict score.
+**Strict and lenient score.** The product lists do not always split name and variant in the same way: "fresh basil" is a product name, but for cilantro "fresh" is a variant. The strict score is the main one. With it, "tea" with the variant "jasmine" is wrong for "jasmine tea". The lenient score compares the words of name and variant together and accepts this. Everything else has to be correct as before. It was added after the first results were known. All numbers in this README use the strict score.
+
+**Figures of the paper**, all in `results/analysis`, with the strict score:
+
+| Figure | File |
+| --- | --- |
+| 1 | `accuracy_by_length_and_detail.png` |
+| 2 | `accuracy_by_message.png` |
+| 3 | `energy_per_message.png` |
+| 4 | `mistakes_after_lora.png` |
+
+The two figures that start with `extra_` are not in the paper. They show references and corrections, and values that the user never said.
 
 There is one packed file of answers per model, setup and mode. The `.json` file next to it records the exact model version, prompts, package versions and training settings of the run. The `git_commit` in these records belongs to our internal repository. `SHA256SUMS` holds the hashes of the unpacked files.
 
@@ -128,10 +139,11 @@ export PYTHONPATH=src
 R=results
 ANSWERS="few-shot=$R/few-shot lora=42:$R/lora-seed42,43:$R/lora-seed43,44:$R/lora-seed44"
 python3 -m evaluation.analysis data/benchmark-1.0/test.jsonl rebuilt $ANSWERS
-python3 -m evaluation.analysis data/benchmark-1.0/test.jsonl rebuilt-second $ANSWERS --second
-python3 -m evaluation.two_scores rebuilt rebuilt-second > rebuilt-second/both.md
+python3 -m evaluation.analysis data/benchmark-1.0/test.jsonl rebuilt-lenient $ANSWERS --lenient
+python3 -m evaluation.two_scores rebuilt rebuilt-lenient > rebuilt-lenient/both.md
 python3 -m evaluation.cost_tables rebuilt few-shot=$R/cost/few-shot lora=$R/cost/lora
-python3 -m evaluation.figures rebuilt    # needs matplotlib
+python3 -m evaluation.figures rebuilt          # these two need matplotlib
+python3 -m evaluation.extra_figures rebuilt
 ```
 
 ## Licence

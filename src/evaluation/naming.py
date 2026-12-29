@@ -61,7 +61,7 @@ def slip(gold: Line, line: Line) -> int | None:
 
 def kind(gold: Cart, cart: Cart, valid: bool) -> str:
     """The worst slip of the cart, or another mistake. "split differently" are exactly the carts that only the
-    second score accepts: nothing else is wrong in them."""
+    lenient score accepts: nothing else is wrong in them."""
     if valid and same_cart(cart, gold):
         return KINDS[0]
     if valid and same_words(cart, gold):

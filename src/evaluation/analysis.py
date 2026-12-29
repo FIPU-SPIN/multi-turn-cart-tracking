@@ -1,9 +1,9 @@
-"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=42:FOLDER,43:FOLDER [--second]
+"""All numbers of the final analysis: python3 -m evaluation.analysis DATA OUT few-shot=FOLDER lora=42:FOLDER,43:FOLDER [--lenient]
 
 Writes OUT/numbers.json, which the figures are drawn from, and OUT/analysis.md. With several seeds, "lora" holds their
 mean and "by seed" every single one. Intervals come from drawing conversations again, with the answers of all seeds together.
 They do not cover how much the result changes from seed to seed. For that, look at the lowest and highest seed.
---second counts carts with score.same_words, which forgives another split of product and variant. The main score is strict.
+--lenient counts carts with score.same_words, which forgives another split of product and variant. The main score is strict.
 """
 from __future__ import annotations
 
@@ -208,16 +208,16 @@ def _gold(rows: Sequence[dict], results: Sequence[dict], same: Callable[[Cart, C
 
 
 def _job(job: tuple[Path, Path, str, bool]) -> dict:
-    data, file, mode, second = job
-    return (_free if mode == "free" else _gold)(load_rows(data), load_rows(file), score.same_words if second else same_cart)
+    data, file, mode, lenient = job
+    return (_free if mode == "free" else _gold)(load_rows(data), load_rows(file), score.same_words if lenient else same_cart)
 
 
 def main() -> None:
-    second, args = "--second" in sys.argv, [a for a in sys.argv[1:] if a != "--second"]
+    lenient, args = "--lenient" in sys.argv, [a for a in sys.argv[1:] if a != "--lenient"]
     data, out = Path(args[0]), Path(args[1])
     folders = {kind: seed_folders(text) for kind, text in (a.split("=", 1) for a in args[2:])}
     jobs = {
-        (kind, m, s, mode, seed): (data, path, mode, second) for kind, seeds in folders.items() for m in MODELS for s in SETUPS
+        (kind, m, s, mode, seed): (data, path, mode, lenient) for kind, seeds in folders.items() for m in MODELS for s in SETUPS
         for mode in MODES for seed, folder in seeds.items() if (path := Path(folder) / f"{m}-{s}-{mode}.jsonl").exists()
     }
     runs = defaultdict(dict)

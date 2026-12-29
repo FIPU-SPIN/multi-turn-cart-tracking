@@ -69,7 +69,7 @@ def test_the_whole_cart_counts():
         ([line("e reader")], [line("e-reader")], False),
     ],
 )
-def test_the_second_score_only_forgives_the_split_of_name_and_variant(gold, got, want):
+def test_the_lenient_score_only_forgives_the_split_of_name_and_variant(gold, got, want):
     assert same_words(tuple(gold), tuple(got)) is want
     assert same_words(tuple(got), tuple(gold)) is want
     assert not same_cart(tuple(gold), tuple(got))

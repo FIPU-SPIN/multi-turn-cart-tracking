@@ -1,6 +1,6 @@
-# Strict score > second score
+# Strict score > lenient score
 
-The second score forgives another split of product and variant, nothing else.
+The lenient score forgives another split of product and variant, nothing else.
 LoRA: mean of three seeds (lowest to highest). Main grid, in %, own answers if nothing else is said.
 
 ### Correct carts and whole conversations
@@ -225,7 +225,7 @@ LoRA: mean of three seeds (lowest to highest). Main grid, in %, own answers if n
 
 ### Runs where L1 to L3 costs more than 3 to 10 messages
 
-| results | strict | second |
+| results | strict | lenient |
 | --- | --- | --- |
 | few-shot | 20 of 21 | 20 of 21 |
 | lora, seed 42 | 18 of 18 | 18 of 18 |
@@ -235,7 +235,7 @@ LoRA: mean of three seeds (lowest to highest). Main grid, in %, own answers if n
 
 ### Setups compared, in points (every seed)
 
-| results | model | pair | strict | second |
+| results | model | pair | strict | lenient |
 | --- | --- | --- | --- | --- |
 | few-shot | qwen3.5-0.8b | B - A | +13.4 | +13.4 |
 | few-shot | qwen3.5-0.8b | C - A | +4.7 | +4.6 |
@@ -279,7 +279,7 @@ LoRA: mean of three seeds (lowest to highest). Main grid, in %, own answers if n
 
 ### LoRA against few-shot, in points (every seed)
 
-| model | setup | strict | second |
+| model | setup | strict | lenient |
 | --- | --- | --- | --- |
 | qwen3.5-0.8b | A | +64.1 (+64.5, +63.0, +64.8) | +66.7 (+67.6, +65.3, +67.3) |
 | qwen3.5-0.8b | B | +51.0 (+49.8, +52.6, +50.6) | +54.1 (+53.2, +56.0, +53.1) |

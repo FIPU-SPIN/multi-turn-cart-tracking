@@ -12,7 +12,7 @@ from sim.schema import ATTRIBUTE_FIELDS, Cart, Line, cart_from_json, normalize_t
 
 
 def same_words(a: Cart, b: Cart) -> bool:
-    """The second score: like same_cart, but "jasmine tea" is the same as "tea" with the variant "jasmine".
+    """The lenient score: like same_cart, but "jasmine tea" is the same as "tea" with the variant "jasmine".
     The words of product and variant are compared together, in any order."""
     return same_cart(tuple(map(_unsplit, a)), tuple(map(_unsplit, b)))
 

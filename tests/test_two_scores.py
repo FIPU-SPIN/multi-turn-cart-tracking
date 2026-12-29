@@ -1,4 +1,4 @@
-"""The strict and the second score next to each other."""
+"""The strict and the lenient score next to each other."""
 from evaluation.two_scores import both, detail_over_length
 
 
