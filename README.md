@@ -30,7 +30,7 @@ The products have three levels of detail: product and quantity (L1), also a unit
 | `data/training-1.0` | 4,000 training and 400 validation conversations |
 | `data/catalog` | products with their units, sizes, variants and invented brands |
 | `data/sentences` | the sentences with gaps that the messages are made from |
-| `data/raw`, `data/styles` | product names of the earlier study, and descriptions of speaking styles |
+| `data/raw`, `data/styles` | the product names, and descriptions of speaking styles |
 | `prompts` | example conversations for few-shot, and prompts of an unused local writer |
 | `results` | model answers, scores and figures (see below) |
 | `src/sim` | makes conversations and computes the correct cart after every message |
@@ -44,7 +44,6 @@ The products have three levels of detail: product and quantity (L1), also a unit
 
 The conversations are synthetic. A program draws the operations and computes the correct carts. A large language model wrote sentences with gaps in advance, and a program fills in products and amounts. The paper names the model and describes the checks.
 
-- The product names come from [noisy-json-parsing](https://github.com/FIPU-SPIN/noisy-json-parsing).
 - The test set uses products, brands and sentences that are not in the training set. The only exception is the part named `seen`, which has training products on purpose.
 - Benchmark 1.0 is frozen. The hash of `test.jsonl` is in `manifest.json`, and a test fails if the file changes.
 

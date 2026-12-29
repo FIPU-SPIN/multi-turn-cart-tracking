@@ -1,4 +1,4 @@
-"""Noise tier 1, rebuilt from the noisy-parsing paper's published pairs.
+"""Noise tier 1: typing errors.
 
 Lowercase, no punctuation, vowels lost from some words, and sometimes slang at the end.
 """

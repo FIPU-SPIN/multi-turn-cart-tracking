@@ -1,9 +1,4 @@
 {
- "source": "https://github.com/FIPU-SPIN/noisy-json-parsing",
- "files": {
-  "train": "train_dataset_v3.csv",
-  "heldout": "test_heldout_v2.csv"
- },
  "train": [
   "AA batteries",
   "almond milk",

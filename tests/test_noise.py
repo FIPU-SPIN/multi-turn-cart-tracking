@@ -39,7 +39,7 @@ def test_only_case_punctuation_vowels_and_slang_change():
         assert words[len(clean):] in ([], *([word] for word in SLANG))
 
 
-def test_the_rates_are_those_of_the_noisy_paper():
+def test_the_rates_of_changed_words_and_slang():
     noisy = [text.split() for text in runs("purchase seventeen lettuce basket")]
     changed = sum(a != b for words in noisy for a, b in zip("purchase seventeen lettuce basket".split(), words))
     assert abs(changed / (4 * len(noisy)) - 0.18) < 0.015

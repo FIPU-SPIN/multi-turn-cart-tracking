@@ -41,7 +41,7 @@ Cart = tuple[Line, ...]
 
 
 def normalize_text(value: str) -> str:
-    """Same rule as the noisy-parsing paper: only case and whitespace."""
+    """Ignores only case and extra whitespace."""
     return " ".join(value.split()).casefold()
 
 
